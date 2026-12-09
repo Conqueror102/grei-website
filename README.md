@@ -15,7 +15,7 @@ php artisan migrate --seed
 npm install
 npm run build        # or `npm run dev` while editing
 php artisan serve    # http://127.0.0.1:8000
-php artisan test     # 7 feature tests
+php artisan test
 ```
 
 ## Where things live
@@ -36,12 +36,21 @@ Real-estate photos are Zenith's own images, served from `public/images/photos`. 
 
 ## Enquiries and stays bookings
 
-All forms save to the `enquiries` table and email `GREI_ENQUIRIES_TO` (mail goes to the log until `MAIL_*` is configured).
+General, consultation and property forms save to the `enquiries` table and email `GREI_ENQUIRIES_TO` when configured (mail goes to the log until `MAIL_*` is configured). Stay date enquiries use a direct WhatsApp handoff and are not saved as website reservations.
 
-Stays currently run **by request**: guests choose dates, see an estimate, and the team confirms availability and payment. The booking logic sits behind `App\Contracts\StayBookingProvider`, implemented today by `App\Services\Booking\EnquiryBookingProvider`. To move to instant booking, write a provider for the chosen booking engine or channel manager and change the binding in `App\Providers\AppServiceProvider`. The pages switch their wording to "Book now" automatically when `mode()` returns `instant`.
+Guests select a residence and dates, see an indicative estimate, and send a prefilled enquiry to GREI on WhatsApp. Staff confirm price, availability and payment separately. `App\Contracts\StayBookingProvider` supplies estimate and availability checks; `StayController` handles the WhatsApp handoff without creating a reservation or payment session.
 
 ## Not built yet
 
 - An admin area to manage listings and read enquiries (Filament is a good fit).
 - Real content, photography and contact details.
-- Payment, if instant booking is chosen.
+
+## December meeting revisions
+
+The homepage, Interiors and Stays copy follow the reviewed meeting feedback. The header's property-listing action is removed; the homepage Explore GREI button leads to the three service links. Complimentary introductory consultations are 20-30 minute phone calls. Physical design consultations are billed separately.
+
+Stays use direct WhatsApp enquiries after validating dates, minimum nights and guest capacity. The enquiry includes the residence, dates, guests, purpose, notes and page link. The team confirms price and availability separately; the website does not reserve dates, take payment or create a website reservation record. While the WhatsApp number is blank, the form prepares a copyable enquiry and provides the contact form as a fallback.
+
+Set `GREI_EMAIL`, `GREI_PHONE`, `GREI_WHATSAPP_NUMBER`, `GREI_GROUP_SOCIAL_URL` and `GREI_DESIGN_SOCIAL_URL` to confirmed business details. Empty or placeholder numbers do not become live links; missing social URLs are omitted. After changing these on a cached deployment, run `php artisan config:cache`.
+
+Run `php artisan migrate` when deploying these revisions. The new data migration removes the withdrawn airport-transfer amenities and the old sample airport meet-and-greet sentence without reseeding or replacing other listing content. Run `php artisan test` and `npm run build` before publishing.

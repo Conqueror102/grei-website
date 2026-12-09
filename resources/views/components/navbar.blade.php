@@ -52,12 +52,8 @@
             <a href="{{ route('contact') }}" class="{{ $link }} {{ $active('contact') }}">Contact</a>
         </nav>
 
-        {{-- Zone 3: single header action --}}
+        {{-- Mobile navigation control --}}
         <div class="flex items-center gap-3 shrink-0">
-            <button type="button" data-open-modal="modal-list" class="hidden sm:inline-flex items-center gap-2 border border-white/70 bg-white/45 hover:bg-white/75 hover:border-[#CCCCCC] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] text-[#111111] text-[12px] font-medium px-4 py-2 rounded-[2px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]">
-                <i class="ph-duotone ph-house text-[14px]"></i>
-                <span>List a property</span>
-            </button>
             <button type="button" data-mobile-toggle aria-expanded="false" aria-label="Open navigation menu" class="zr-burger md:hidden inline-flex items-center justify-center w-10 h-10 border border-white/70 bg-white/45 rounded-[2px] cursor-pointer">
                 <span></span><span></span><span></span>
             </button>
@@ -73,10 +69,5 @@
         </a>
         <a href="{{ route('about') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Company</a>
         <a href="{{ route('contact') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Contact</a>
-        <div class="pt-2 border-t border-[#F0F0F0]">
-            <button type="button" data-open-modal="modal-list" class="w-full inline-flex items-center justify-center gap-2 border border-[#E6E6E6] bg-white text-[#111111] text-[13px] font-medium px-4 py-2.5 rounded-[2px]">
-                <i class="ph-duotone ph-house text-[16px]"></i><span>List a property</span>
-            </button>
-        </div>
     </div>
 </header>

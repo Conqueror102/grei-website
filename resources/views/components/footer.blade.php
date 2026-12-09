@@ -33,9 +33,10 @@
                 </a>
                 <p class="rdf-tag rdf-r" style="--d:230">{{ config('grei.purpose') }} Real estate, interiors and premium stays.</p>
                 <ul class="rdf-social">
-                    <li class="rdf-r" style="--d:320"><a href="{{ config('grei.socials.instagram') }}" aria-label="GREI on Instagram"><i class="ph-duotone ph-instagram-logo" style="font-size:16px"></i></a></li>
-                    <li class="rdf-r" style="--d:380"><a href="{{ config('grei.socials.linkedin') }}" aria-label="GREI on LinkedIn"><i class="ph-duotone ph-linkedin-logo" style="font-size:16px"></i></a></li>
-                    <li class="rdf-r" style="--d:440"><a href="mailto:{{ config('grei.contact.email') }}" aria-label="Email GREI"><i class="ph-duotone ph-envelope-simple" style="font-size:16px"></i></a></li>
+                    @foreach (\App\Support\ContactLinks::socialLinks() as $social)
+                        <li class="rdf-r" style="--d:{{ 320 + $loop->index * 60 }}"><a href="{{ $social['url'] }}" aria-label="{{ $social['label'] }}" rel="noopener noreferrer"><i class="ph-duotone ph-{{ $social['icon'] }}" style="font-size:16px"></i></a></li>
+                    @endforeach
+                    <li class="rdf-r" style="--d:440"><a href="{{ \App\Support\ContactLinks::email() ?? route('contact') }}" aria-label="Contact GREI"><i class="ph-duotone ph-envelope-simple" style="font-size:16px"></i></a></li>
                 </ul>
             </div>
             @foreach ($columns as $title => $links)

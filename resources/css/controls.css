@@ -296,7 +296,11 @@
   .hero-drift { animation: none; }
   .hero-card-item { animation: none; opacity: 1; transform: none; filter: none; }
 }
-@media (max-width: 767px) { .hero-card-float { display: none; } }
+@media (max-width: 767px) {
+  .hero-card-float { display: none; }
+  .hero-service-wrap { position: relative; bottom: auto; margin: 16px 0 24px; }
+  .hero-service-wrap .hero-card { display: flex; width: 100%; left: 0; right: auto; bottom: 0; background: #111111; }
+}
 
 /* ---- Hero overlay (Stays search on the hero photo) -------------------------- */
 .hero-overlay { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; }

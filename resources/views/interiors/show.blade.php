@@ -44,7 +44,7 @@
         </div>
     </section>
 
-    <x-feature title="Have a space<br>in mind?" :image="$next?->cover ?? config('grei.images.approach')" button="Free consult" modal="modal-consult" pad="pt-20 pb-20 md:pb-28">
+    <x-feature title="Have a space<br>in mind?" :image="$next?->cover ?? config('grei.images.approach')" button="Free phone consult" modal="modal-consult" pad="pt-20 pb-20 md:pb-28">
         Tell us about it and we'll arrange a design consultation. @if($next) Next project: {{ $next->title }}. @endif
     </x-feature>
 </x-layouts.app>

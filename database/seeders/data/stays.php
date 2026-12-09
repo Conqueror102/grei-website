@@ -14,9 +14,9 @@ return [
         'bedrooms' => 1,
         'bathrooms' => 1,
         'featured' => true,
-        'summary' => 'A one-bedroom executive suite with a proper workspace, designed by GREI Interiors for longer business stays.',
-        'description' => "Designed for the executive traveller: blackout bedroom, a desk you can work at all day, and a kitchen equipped for real cooking.\n\nEvery stay includes airport meet-and-greet, weekly housekeeping and a GREI host on call.",
-        'amenities' => ['wifi' => 'Fast Wi-Fi', 'desk' => 'Dedicated workspace', 'power' => '24-hour power', 'car' => 'Airport transfer', 'broom' => 'Housekeeping', 'shield' => '24-hour security', 'snowflake' => 'Air conditioning', 'coffee' => 'Espresso machine'],
+        'summary' => 'A furnished one-bedroom suite with a proper workspace for short and extended stays.',
+        'description' => "Designed for the executive traveller: blackout bedroom, a desk you can work at all day, and a kitchen equipped for real cooking.\n\nEvery stay includes weekly housekeeping and a GREI host on call.",
+        'amenities' => ['wifi' => 'Fast Wi-Fi', 'desk' => 'Dedicated workspace', 'power' => '24-hour power', 'broom' => 'Housekeeping', 'shield' => '24-hour security', 'snowflake' => 'Air conditioning', 'coffee' => 'Espresso machine'],
         'gallery' => ['photo-1631049307264-da0ec9d70304', 'photo-1505693416388-ac5ce068fe85', 'photo-1600566753190-17f0baa2a6c3'],
     ],
     [
@@ -33,7 +33,7 @@ return [
         'featured' => true,
         'summary' => 'Two bedrooms above the water, close to the business district, with a terrace for evenings.',
         'description' => "A calm base for visiting teams or families, a short drive from the island's offices and restaurants.\n\nLong-stay and corporate rates are available on request.",
-        'amenities' => ['wifi' => 'Fast Wi-Fi', 'power' => '24-hour power', 'pool' => 'Residents\' pool', 'gym' => 'Gym', 'car' => 'Airport transfer', 'broom' => 'Housekeeping', 'shield' => '24-hour security', 'tv' => 'Smart TV'],
+        'amenities' => ['wifi' => 'Fast Wi-Fi', 'power' => '24-hour power', 'pool' => 'Residents\' pool', 'gym' => 'Gym', 'broom' => 'Housekeeping', 'shield' => '24-hour security', 'tv' => 'Smart TV'],
         'gallery' => ['photo-1522708323590-d24dbb6b0267', 'photo-1582719478250-c89cae4dc85b', 'photo-1600210492486-724fe5c67fb0'],
     ],
     [

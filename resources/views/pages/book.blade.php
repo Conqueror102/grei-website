@@ -5,7 +5,7 @@
             'icon' => 'phone-call',
             'eyebrow' => 'Private advisory call',
             'title' => 'Book time with<br>a GREI advisor',
-            'lead' => 'A relaxed 30 minute conversation about the property you want, the space you are shaping or the stay you need. No obligation, no pressure.',
+            'lead' => 'A free 20-30 minute phone conversation about the property you want, the space you are shaping or the stay you need. Physical consultations are quoted separately.',
             'topic' => 'Advisory call',
             'submit' => 'Request my call',
             'image' => config('grei.images.book_call'),
@@ -17,19 +17,19 @@
             ],
         ],
         'consult' => [
-            'tab' => 'Free consult',
+            'tab' => 'Free phone consult',
             'icon' => 'compass-tool',
-            'eyebrow' => 'Free design and property consult',
+            'eyebrow' => 'Free introductory phone consultation',
             'title' => 'Plan your next<br>space with us',
-            'lead' => 'Tell us what you are looking for and a consultant prepares a bespoke shortlist of vetted properties, interior concepts or stays, free of charge.',
-            'topic' => 'Free consult',
-            'submit' => 'Book my consult',
+            'lead' => 'Tell us what you are looking for during a free 20-30 minute introductory phone consultation. Discuss your brief and next steps with GREI. In-person design consultations are billed separately.',
+            'topic' => 'Free introductory phone consultation',
+            'submit' => 'Request my phone consultation',
             'image' => config('grei.images.book_consult'),
             'alt' => 'Warm, layered living room designed by an interiors studio',
             'steps' => [
                 ['note-pencil', 'Share your brief', 'Budget, location, style and timing. As much or as little as you know.'],
                 ['magnifying-glass', 'We curate', 'Vetted homes, design concepts or residences, many never publicly listed.'],
-                ['handshake', 'Meet and decide', 'Walk through the options with your consultant, in person or on video.'],
+                ['phone', 'Talk through the options', 'Walk through the options with your consultant by phone. Physical consultations are quoted separately.'],
             ],
         ],
         'list' => [
@@ -107,7 +107,7 @@
                                 <i class="ph-duotone ph-check text-[22px]"></i>
                             </div>
                             <h2 class="mt-6 text-[24px] font-normal tracking-[-0.02em]">Request received</h2>
-                            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#6E6E6E] max-w-[440px]">Thank you. A GREI advisor will confirm by email within one working day. If it is urgent, call us on {{ config('grei.contact.phone') }}.</p>
+                            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#6E6E6E] max-w-[440px]">Thank you. A GREI advisor will confirm by email within one working day. @if (\App\Support\ContactLinks::phone()) For urgent enquiries, <a href="{{ \App\Support\ContactLinks::phone() }}" class="underline">call GREI</a>. @endif</p>
                             <div class="mt-8 flex flex-wrap gap-3">
                                 <a href="{{ route('home') }}" class="zr-btn-dark">Back to home</a>
                                 <a href="{{ route('real-estate.index') }}" class="zr-btn-outline">Browse properties</a>
@@ -118,6 +118,7 @@
                             @csrf
                             <input type="hidden" name="type" value="general">
                             <input type="hidden" name="topic" value="{{ $t['topic'] }}">
+                            <input type="hidden" name="booking_type" value="{{ $for }}">
                             <div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
                             @if ($errors->any())
@@ -133,8 +134,8 @@
                                     </label>
                                     <div>
                                         <span class="zr-label">Meeting format</span>
-                                        <div class="grid grid-cols-3 gap-2">
-                                            @foreach (($for === 'list' ? ['In person' => 'buildings', 'Video' => 'video-camera', 'Phone' => 'phone'] : ['Video' => 'video-camera', 'Phone' => 'phone', 'In person' => 'buildings']) as $label => $icon)
+                                        <div class="grid {{ $for === 'list' ? 'grid-cols-2' : 'grid-cols-1' }} gap-2">
+                                            @foreach (($for === 'list' ? ['In person' => 'buildings', 'Phone' => 'phone'] : ['Phone' => 'phone']) as $label => $icon)
                                                 <label class="zr-choice zr-choice-stack">
                                                     <input type="radio" name="format" value="{{ $label }}" @checked($old('format', $loop->first ? $label : null) === $label)>
                                                     <span><i class="ph-duotone ph-{{ $icon }}"></i>{{ $label }}</span>
@@ -218,8 +219,8 @@
                                     <label><span class="zr-label">Email address</span>
                                         <input type="email" name="email" required class="zr-input" value="{{ $old('email') }}" placeholder="you@company.com" autocomplete="email">
                                     </label>
-                                    <label><span class="zr-label">Phone <span class="text-[#A3A3A3] font-normal">(optional)</span></span>
-                                        <input type="tel" name="phone" class="zr-input" value="{{ $old('phone') }}" placeholder="+234 800 000 0000" autocomplete="tel">
+                                    <label><span class="zr-label">Phone @if ($for === 'list')<span class="text-[#A3A3A3] font-normal">(optional)</span>@endif</span>
+                                        <input type="tel" name="phone" @required($for !== 'list') class="zr-input" value="{{ $old('phone') }}" placeholder="+234 800 000 0000" autocomplete="tel">
                                     </label>
                                 </div>
                             </fieldset>
@@ -232,10 +233,8 @@
                     @endif
 
                     {{-- Direct contact --}}
-                    <div class="mt-14 pt-8 border-t border-[#EFEFEF] grid grid-cols-1 sm:grid-cols-3 gap-6 text-[13px]">
-                        <div class="flex gap-3"><i class="ph-duotone ph-envelope-simple text-[18px] text-[#8C8C8C]"></i><span><span class="block text-[11px] text-[#8A8A8A]">Email</span><a class="hover:underline" href="mailto:{{ config('grei.contact.email') }}">{{ config('grei.contact.email') }}</a></span></div>
-                        <div class="flex gap-3"><i class="ph-duotone ph-phone text-[18px] text-[#8C8C8C]"></i><span><span class="block text-[11px] text-[#8A8A8A]">Phone</span>{{ config('grei.contact.phone') }}</span></div>
-                        <div class="flex gap-3"><i class="ph-duotone ph-clock text-[18px] text-[#8C8C8C]"></i><span><span class="block text-[11px] text-[#8A8A8A]">Hours</span>{{ config('grei.contact.hours') }}</span></div>
+                    <div class="mt-14 pt-8 border-t border-[#EFEFEF]">
+                        <x-contact-links />
                     </div>
                 </div>
             </div>

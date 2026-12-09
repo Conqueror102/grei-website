@@ -166,3 +166,19 @@ document.addEventListener('click', (e) => {
     setTimeout(() => panel.classList.remove('is-highlight'), 1400);
     panel.querySelector('.zr-trigger')?.focus({ preventScroll: true });
 });
+
+// Prepared stay enquiry fallback while company contact details are pending.
+document.querySelectorAll('[data-copy-enquiry]').forEach((button) => {
+    button.addEventListener('click', async () => {
+        const field = document.getElementById(button.dataset.copyEnquiry);
+        if (!field) return;
+        try {
+            await navigator.clipboard.writeText(field.value);
+            button.textContent = 'Enquiry copied';
+        } catch {
+            field.focus();
+            field.select();
+            button.textContent = 'Select and copy the enquiry';
+        }
+    });
+});

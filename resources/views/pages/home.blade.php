@@ -1,14 +1,15 @@
 <x-layouts.app>
-    <x-hero title="Discover, create and<br>experience space" cta="Book a call" modal="modal-call" :image="config('grei.images.home_hero')"
-        eyebrow="GREI Group · Real estate, interiors, stays" icon="buildings"
-        :card="[['house-line', 'Real estate', 'Buy, sell, invest'], ['armchair', 'Interiors', 'Design and build'], ['bed', 'Stays', 'Hosted residences']]"
+    <x-hero title="Discover. Create.<br>Experience." tagline="A considered approach to property, interiors and living." cta="Explore GREI" href="#grei-services" card-id="grei-services" :image="config('grei.images.home_hero')"
+        eyebrow="GREI GROUP · PROPERTY · INTERIORS · STAYS" icon="buildings"
+        :card="[['house-line', 'Property', 'Buy, sell, invest'], ['armchair', 'Interiors', 'Design and build'], ['bed', 'Stays', 'Furnished residences']]"
+        :card-links="[route('real-estate.index'), route('interiors.index'), route('stays.index')]"
         alt="Contemporary dark two-storey residence with glazed facade and landscaped driveway"
-        text="Property, interiors and premium stays from one considered team, so the home you buy, the space you shape and the place you stay meet one standard." />
+        text="GREI brings together real estate, interior design and hospitality, offering an integrated approach to exceptional spaces and personalised service." />
 
     {{-- Discover real estate: Zenith featured properties --}}
     <section id="properties-section" class="bg-[#F5F5F5] pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-            <x-split-head title="Guiding you toward the<br>property of your ambitions">
+            <x-split-head title="Guiding you toward<br>your next property">
                 Residential, commercial and investment opportunities, advised privately. Our vision bridges balance, design and attention so every client owns a space that reflects their values.
                 <x-slot:after>
                     <a href="{{ route('real-estate.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">View all properties</a>
@@ -23,7 +24,7 @@
     </section>
 
     {{-- Exclusive collection, as in Zenith --}}
-    <x-feature id="exclusive-collection" title="Exclusive<br>collection" :image="config('grei.images.pillar_real_estate')" button="Free consult" modal="modal-consult"
+    <x-feature id="exclusive-collection" title="Exclusive<br>collection" :image="config('grei.images.pillar_real_estate')" button="Free phone consult" modal="modal-consult"
         alt="Sculptural white residence framed by olive trees">
         Consultants curate custom lists of vetted homes and investment opportunities, many never publicly listed. Private viewings and full due diligence included.
     </x-feature>
@@ -32,7 +33,7 @@
     <section class="bg-white pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
             <x-split-head title="Interiors designed around<br>how you live and work">
-                Residential, commercial and hospitality interiors, from first concept and bespoke joinery to procurement and installation, delivered by one accountable studio.
+                From residential and commercial interiors to bespoke furnishings and complete transformations, GREI Designs creates functional, distinctive spaces tailored to each client’s needs.
                 <x-slot:after>
                     <a href="{{ route('interiors.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">See the portfolio</a>
                 </x-slot:after>
@@ -48,8 +49,8 @@
     {{-- Experience stays --}}
     <section class="bg-[#F5F5F5] pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-            <x-split-head title="Premium stays for<br>executives and expats">
-                Furnished by our interiors studio and hosted by our own team. Airport meet-and-greet, uninterrupted power, a proper workspace and a host on call.
+            <x-split-head title="Premium stays for<br>business and leisure">
+                Discover a selection of furnished residences designed for comfort, convenience and an elevated short-stay experience.
                 <x-slot:after>
                     <a href="{{ route('stays.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">All stays</a>
                 </x-slot:after>
@@ -76,7 +77,7 @@
                 'text' => 'Residential, commercial and investment opportunities, many offered privately, with due diligence done before you view.',
                 'tags' => [['lock-key', 'Off-market access'], ['chart-line-up', 'Investment'], ['handshake', 'Private viewings']],
                 'cta' => 'Explore properties', 'href' => route('real-estate.index'),
-                'secondary' => ['Free consult', route('book', ['for' => 'consult'])],
+                'secondary' => ['Free phone consult', route('book', ['for' => 'consult'])],
                 'image' => config('grei.images.slide_real_estate'), 'alt' => 'Modern timber-clad home lit up at dusk',
             ],
             [
@@ -91,8 +92,8 @@
             [
                 'label' => 'Stays', 'icon' => 'bed',
                 'title' => 'Your home away from home',
-                'text' => 'Premium residences furnished by our studio and hosted by our own team, for executives, relocations and family visits.',
-                'tags' => [['airplane-landing', 'Airport pickup'], ['lightning', 'Uninterrupted power'], ['headset', 'Host on call']],
+                'text' => 'Discover furnished residences for business trips, holidays, family visits and extended stays.',
+                'tags' => [['wifi-high', 'Comfort and convenience'], ['lightning', 'Uninterrupted power'], ['headset', 'Attentive hospitality']],
                 'cta' => 'Find a stay', 'href' => route('stays.index'),
                 'secondary' => ['Corporate stays', route('book', ['for' => 'call'])],
                 'image' => config('grei.images.slide_stays'), 'alt' => 'Hotel pool and open lounge lit at dusk',

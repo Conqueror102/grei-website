@@ -29,10 +29,10 @@
 
     {{-- Site-wide modals, as in Zenith --}}
     <x-modal id="modal-call" title="Book a Private Advisory Call" max="max-w-lg">
-        <x-consult-form intro="Speak directly with a GREI advisor about property, interiors or a stay. We'll confirm a time by email." topic="Advisory call" />
+        <x-consult-form intro="Speak directly with a GREI advisor about property, interiors or a stay. We'll confirm a time by email." topic="Advisory call" booking-type="call" />
     </x-modal>
-    <x-modal id="modal-consult" title="Free Design &amp; Property Consult" max="max-w-lg">
-        <x-consult-form intro="Receive a bespoke shortlist of vetted properties, interior concepts or stays, prepared by a GREI consultant." topic="Free consult" />
+    <x-modal id="modal-consult" title="Free introductory phone consultation" max="max-w-lg">
+        <x-consult-form intro="A free 20-30 minute phone conversation about your brief and next steps. Physical design consultations are billed separately." topic="Free introductory phone consultation" booking-type="consult" />
     </x-modal>
     <x-modal id="modal-list" title="List a Property with GREI" max="max-w-lg">
         <x-consult-form intro="Selling, letting, or placing your home into GREI Stays? Tell us about it and an advisor will arrange a valuation." topic="List a property" type="general" :listing="true" submit="Submit Property" />

@@ -46,14 +46,14 @@
                         <i class="ph-duotone ph-magnifying-glass text-[32px] text-[#8C8C8C]"></i>
                         <p class="mt-3 text-[15px] font-medium">Nothing listed that matches, yet.</p>
                         <p class="mt-1 text-[13px] text-[#737373]">Much of our portfolio is offered privately. Ask a consultant.</p>
-                        <button type="button" data-open-modal="modal-consult" class="zr-btn-outline mt-6">Free consult</button>
+                        <button type="button" data-open-modal="modal-consult" class="zr-btn-outline mt-6">Free phone consult</button>
                     </div>
                 @endforelse
             </div>
         </div>
     </section>
 
-    <x-feature title="Off-market<br>opportunities" :image="config('grei.images.real_estate_hero')" button="Free consult" modal="modal-consult">
+    <x-feature title="Off-market<br>opportunities" :image="config('grei.images.real_estate_hero')" button="Free phone consult" modal="modal-consult">
         Consultants curate custom lists of vetted homes and assets. Title checks, valuation and private viewings handled for you, then hand over to GREI Interiors or GREI Stays.
     </x-feature>
 

@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Contracts\StayBookingProvider;
 use App\Models\Stay;
+use App\Support\ContactLinks;
+use App\Support\StayEnquiry;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
 
@@ -50,41 +53,32 @@ class StayController extends Controller
         ]);
     }
 
-    public function request(Request $request, Stay $stay)
+    public function request(Request $request, Stay $stay): RedirectResponse
     {
-        if ($request->filled('website')) { // honeypot
-            return back()->with('enquiry_sent', true);
+        $destination = route('stays.show', $stay).'#request';
+        if ($request->filled('website')) {
+            return redirect($destination);
         }
 
         $data = $request->validate([
             'check_in' => ['required', 'date', 'after_or_equal:today'],
             'check_out' => ['required', 'date', 'after:check_in'],
             'guests' => ['required', 'integer', 'min:1', 'max:'.$stay->max_guests],
-            'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:190'],
-            'phone' => ['nullable', 'string', 'max:40'],
             'purpose' => ['nullable', 'in:business,leisure,relocation'],
             'message' => ['nullable', 'string', 'max:2000'],
         ]);
 
         try {
-            $quote = $this->booking->quote(
-                $stay,
-                CarbonImmutable::parse($data['check_in']),
-                CarbonImmutable::parse($data['check_out']),
-                (int) $data['guests'],
-            );
+            $this->booking->quote($stay, CarbonImmutable::parse($data['check_in']), CarbonImmutable::parse($data['check_out']), (int) $data['guests']);
         } catch (InvalidArgumentException $e) {
-            return back()->withInput()->withErrors(['check_out' => $e->getMessage()]);
+            return redirect($destination)->withInput()->withErrors(['check_out' => $e->getMessage()]);
         }
 
-        $result = $this->booking->request($stay, $quote, $data);
-
-        if ($result->paymentUrl) {
-            return redirect()->away($result->paymentUrl);
+        $message = StayEnquiry::message($stay, $data);
+        if ($url = ContactLinks::whatsapp($message)) {
+            return redirect()->away($url, 303);
         }
 
-        return redirect()->route('stays.show', $stay)
-            ->with('stay_requested', ['reference' => $result->reference] + $quote->toArray());
+        return redirect($destination)->withInput()->with('stay_enquiry_message', $message);
     }
 }

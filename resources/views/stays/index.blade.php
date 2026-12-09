@@ -1,9 +1,9 @@
-<x-layouts.app title="Stays" description="Premium short stays for executives, expatriates and visiting professionals, furnished and hosted by GREI.">
-    <x-hero title="Stay somewhere that<br>simply works" cta="Find a stay" href="#stay-search" overlay-id="stay-search" :framed="true"
+<x-layouts.app title="Stays" description="Premium stays for business and leisure, with furnished residences for short and extended visits.">
+    <x-hero title="Premium stays for<br>business and leisure" cta="Find a stay" href="#stay-search" overlay-id="stay-search" :framed="true"
         :image="config('grei.images.stays_page')" alt="Bright bedroom with a padded headboard and an en-suite beyond"
         eyebrow="GREI Stays" icon="bed"
-        text="Premium apartments and villas for executive travel, relocation and family visits. Furnished by our interiors studio, hosted by our own team."
-        :chips="[['airplane-landing', 'Airport pickup'], ['lightning', 'Uninterrupted power'], ['headset', 'Host on call']]">
+        text="Discover furnished apartments and residences for business trips, holidays, family visits and extended stays, combining comfort, convenience and attentive hospitality."
+        :chips="[['wifi-high', 'Comfort and convenience'], ['lightning', 'Uninterrupted power'], ['headset', 'Attentive hospitality']]">
         <x-slot:overlay>
             <form method="GET" action="{{ route('stays.index') }}" class="stays-search">
                 <div class="book-glass rounded-[4px] p-4 md:p-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,.8fr)_auto] lg:items-end">
@@ -30,11 +30,7 @@
     <section id="residences" class="bg-[#F5F5F5] pt-16 md:pt-20 pb-16 md:pb-20 scroll-mt-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
             <x-split-head title="{{ $stays->count() }} {{ Str::plural('residence', $stays->count()) }}{{ !empty($search['city']) ? ' in '.$search['city'] : ' available' }}">
-                @if ($mode === 'request')
-                    Request your dates and we confirm availability within a few hours. No payment is taken until your stay is confirmed.
-                @else
-                    Book instantly and pay securely online.
-                @endif
+                Choose a residence and enquire about your dates. The GREI team confirms current availability and pricing directly before you book.
             </x-split-head>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 @forelse ($stays as $stay)
@@ -52,6 +48,6 @@
     </section>
 
     <x-feature title="Corporate<br>accommodation" :image="config('grei.images.stays_hero')" button="Book a call" modal="modal-call" pad="pt-20 md:pt-28 pb-20 md:pb-28">
-        Long stays and relocation housing for visiting executives and teams, with airport meet-and-greet, one point of contact and monthly invoicing.
+        Long stays and relocation housing for visiting executives and teams, with one point of contact and monthly invoicing.
     </x-feature>
 </x-layouts.app>

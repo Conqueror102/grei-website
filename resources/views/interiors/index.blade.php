@@ -1,5 +1,5 @@
 <x-layouts.app title="Interiors" description="Bespoke residential, commercial and hospitality interiors by the GREI studio.">
-    <x-hero title="Interiors that balance<br>distinction and daily life" cta="Start a project" href="#start" :image="config('grei.images.interiors_hero')" :framed="true"
+    <x-hero title="Distinctive interiors,<br>designed for living." cta="Start a project" href="#start" :image="config('grei.images.interiors_hero')" :framed="true"
         alt="Bright living room with a blue sofa, herringbone floor and plants"
         eyebrow="GREI Interiors studio" icon="armchair"
         :chips="[['house', 'Residential'], ['storefront', 'Commercial'], ['bed', 'Hospitality']]"
@@ -17,7 +17,7 @@
                     ['house-line', 'Residential', 'Full homes, single rooms and furnishing packages for new and existing properties.'],
                     ['briefcase', 'Commercial', 'Offices, client lounges and retail spaces that express who you are.'],
                     ['bed', 'Hospitality', 'Serviced apartments and suites designed to perform for owners and delight guests.'],
-                    ['ruler', 'Consultancy', 'Concept, layout and specification for clients who build with their own teams.'],
+                    ['ruler', 'Consultancy', 'Professional guidance on layouts, materials, finishes and design direction.'],
                 ] as [$icon, $h, $t])
                     <div class="bg-white border border-[#EAEAEA] p-6 md:p-7">
                         <i class="ph-duotone ph-{{ $icon }} text-[26px] text-[#111111]"></i>
@@ -28,7 +28,7 @@
             </div>
 
             <div class="mt-6 bg-white border border-[#EAEAEA] grid grid-cols-1 md:grid-cols-4">
-                @foreach ([['Listen', 'How you live or work, timeline and budget.'], ['Design', 'Concept, layouts, materials and a costed specification.'], ['Deliver', 'Joinery, procurement and site management.'], ['Handover', 'Styled, cleaned and ready, with aftercare.']] as $i => [$h, $t])
+                @foreach ([['Discover', 'How you live or work, timeline and budget.'], ['Design', 'Concept, layouts, materials and a costed specification.'], ['Execute', 'Joinery, procurement and site management.'], ['Handover', 'Styled, cleaned and ready, with aftercare.']] as $i => [$h, $t])
                     <div class="p-6 md:p-7 {{ $i ? 'border-t md:border-t-0 md:border-l border-[#F2F2F2]' : '' }}">
                         <p class="text-[11px] text-[#8A8A8A] tabular-nums">0{{ $i + 1 }}</p>
                         <p class="mt-2 text-[15px] font-medium">{{ $h }}</p>
@@ -43,7 +43,7 @@
     <section id="portfolio" class="bg-white pt-20 md:pt-24 pb-16 md:pb-20 scroll-mt-6">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
             <x-split-head title="Selected<br>projects">
-                Homes, workplaces and hospitality spaces completed by the GREI studio.
+                A selection of residential, commercial and hospitality projects from our design portfolio.
                 <x-slot:after>
                     <div class="mt-4 flex flex-wrap gap-2">
                         <a href="{{ route('interiors.index') }}#portfolio" class="zr-chip" aria-current="{{ $sector ? 'false' : 'true' }}">All</a>
@@ -71,7 +71,7 @@
                     <h2 class="text-[28px] md:text-[32px] font-normal leading-[1.15] tracking-[-0.025em]">Start a<br>project</h2>
                     <div class="mt-6">
                         <x-consult-form type="interior" topic="Interior design project" :cancel="false" submit="Request Consultation"
-                            intro="A short description is enough to begin. We'll arrange a design consultation at your property or our studio." message-label="About Your Space" />
+                            booking-type="consult" intro="Start with a free 20-30 minute phone conversation about your brief. Physical design consultations are quoted separately." message-label="About Your Space" />
                     </div>
                 </div>
                 <div class="lg:col-span-7 bg-[#EAEAEA] overflow-hidden min-h-[320px]">

@@ -1,7 +1,7 @@
 @php
     $s = $stay;
     $amenityIcons = ['wifi' => 'wifi-high', 'desk' => 'desk', 'power' => 'lightning', 'car' => 'car-profile', 'broom' => 'broom', 'shield' => 'shield-check', 'snowflake' => 'snowflake', 'coffee' => 'coffee', 'pool' => 'swimming-pool', 'gym' => 'barbell', 'tv' => 'television-simple', 'chef' => 'chef-hat', 'tree' => 'tree'];
-    $requested = session('stay_requested');
+    $prepared = session('stay_enquiry_message');
     $sym = config('grei.currency.symbol');
 @endphp
 <x-layouts.app :title="$s->title" :description="$s->summary">
@@ -48,22 +48,25 @@
                     <div class="grid grid-cols-3 gap-3 py-4 border-y border-[#EFEFEF] text-[13px]">
                         <p><span class="block text-[11px] text-[#8A8A8A]">Check in</span>From {{ $s->check_in }}</p>
                         <p><span class="block text-[11px] text-[#8A8A8A]">Check out</span>By {{ $s->check_out }}</p>
-                        <p><span class="block text-[11px] text-[#8A8A8A]">Payment</span>{{ $mode === 'request' ? 'Arranged on confirmation' : 'Online at booking' }}</p>
+                        <p><span class="block text-[11px] text-[#8A8A8A]">Payment</span>Arranged with GREI</p>
                     </div>
                 </div>
 
                 <aside class="lg:col-span-4">
-                    <div class="lg:sticky lg:top-6 bg-white border border-[#EAEAEA] p-6 sm:p-8" id="request">
-                        <div class="flex items-baseline justify-between border-b border-[#EFEFEF] pb-4">
-                            <h2 class="text-[22px] font-normal tracking-[-0.02em]">{{ $mode === 'request' ? 'Request to book' : 'Book your stay' }}</h2>
-                            <span class="bg-[#111111] text-white text-[10px] font-medium px-1.5 py-[2px] rounded-[2px] leading-none">{{ $s->rate_label }}/night</span>
+                    <div class="lg:sticky lg:top-24 scroll-mt-24 bg-white border border-[#EAEAEA] p-6 sm:p-8" id="request">
+                        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#EFEFEF] pb-4">
+                            <h2 class="text-[22px] font-normal tracking-[-0.02em]">Enquire about this stay</h2>
+                            <span class="shrink-0 bg-[#111111] text-white text-[10px] font-medium px-1.5 py-[2px] rounded-[2px] leading-none">{{ $s->rate_label }}/night</span>
                         </div>
 
-                        @if ($requested)
-                            <div role="status" class="mt-5 text-center space-y-3 border border-[#EAEAEA] bg-[#F5F5F5] p-5">
-                                <div class="w-10 h-10 bg-[#111111] text-white mx-auto flex items-center justify-center rounded-[2px]"><i class="ph-duotone ph-check text-[20px]"></i></div>
-                                <p class="text-[15px] font-medium">Request {{ $requested['reference'] }} received</p>
-                                <p class="text-[12px] leading-[1.6] text-[#6E6E6E]">{{ \Carbon\Carbon::parse($requested['check_in'])->format('j M') }} – {{ \Carbon\Carbon::parse($requested['check_out'])->format('j M Y') }}, {{ $requested['nights'] }} {{ Str::plural('night', $requested['nights']) }}, {{ $requested['guests'] }} {{ Str::plural('guest', $requested['guests']) }}. Estimated {{ $sym }}{{ number_format($requested['estimated_total']) }}. We'll confirm availability and payment by email.</p>
+                        @if ($prepared)
+                            <div role="status" class="mt-5 space-y-3 border border-[#EAEAEA] bg-[#F5F5F5] p-5">
+                                <p class="text-[15px] font-medium">Your enquiry is ready</p>
+                                <p class="text-[12px] leading-[1.6] text-[#6E6E6E]">Copy your enquiry and send it through our contact form. GREI will confirm availability and pricing directly.</p>
+                                <label class="block text-[12px]">Enquiry details<textarea id="prepared-stay-enquiry" readonly class="zr-input mt-2" rows="9">{{ $prepared }}</textarea></label>
+                                <button type="button" class="zr-btn-outline" data-copy-enquiry="prepared-stay-enquiry">Copy enquiry</button>
+                                <a href="{{ route('contact', ['topic' => 'stays']) }}#enquiry" class="inline-block underline text-[12px]">Contact GREI</a>
+                                <p class="text-[11px] text-[#737373]">No reservation has been made.</p>
                             </div>
                         @endif
 
@@ -92,16 +95,11 @@
                                 </label>
                             </div>
                             <div class="py-3 border-y border-[#EFEFEF] text-[13px] text-[#525252]" data-quote-output aria-live="polite"></div>
-                            <label class="block"><span class="zr-label">Full Name</span><input name="name" class="zr-input" value="{{ old('name') }}" required autocomplete="name" placeholder="Adaeze Okafor"></label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
-                                <label><span class="zr-label">Email Address</span><input type="email" name="email" class="zr-input" value="{{ old('email') }}" required autocomplete="email" placeholder="you@company.com"></label>
-                                <label><span class="zr-label">Phone (Optional)</span><input type="tel" name="phone" class="zr-input" value="{{ old('phone') }}" autocomplete="tel"></label>
-                            </div>
-                            <label class="block"><span class="zr-label">Notes</span><textarea name="message" rows="3" class="zr-input resize-none" placeholder="Arrival time, airport pickup, company invoicing...">{{ old('message') }}</textarea></label>
+                            <label class="block"><span class="zr-label">Notes</span><textarea name="message" rows="3" class="zr-input resize-none" placeholder="Arrival time, accessibility needs, company invoicing...">{{ old('message') }}</textarea></label>
                             <button class="w-full inline-flex items-center justify-center gap-2 bg-[#111111] hover:bg-[#262626] text-white text-[12px] font-medium tracking-[0.04em] uppercase px-6 py-3.5 rounded-[2px] transition-colors cursor-pointer">
-                                <i class="ph-duotone ph-calendar-check text-[14px]"></i>{{ $mode === 'request' ? 'Request These Dates' : 'Book Now' }}
+                                <i class="ph-duotone ph-calendar-check text-[14px]"></i>{{ \App\Support\ContactLinks::whatsapp() ? 'Enquire on WhatsApp' : 'Prepare my enquiry' }}
                             </button>
-                            @if ($mode === 'request')<p class="text-center text-[11px] text-[#8A8A8A]">No payment taken now. We confirm availability first.</p>@endif
+                            <p class="text-center text-[11px] text-[#8A8A8A]">GREI confirms availability and current pricing directly. This does not reserve your dates.</p>
                         </form>
                     </div>
                 </aside>
@@ -112,7 +110,7 @@
     @if ($others->isNotEmpty())
         <section class="bg-[#F5F5F5] pt-20 pb-20">
             <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-                <x-split-head title="Other<br>residences">Hosted to the same standard by the GREI team.</x-split-head>
+                <x-split-head title="Other<br>residences">Explore more furnished residences for business and leisure.</x-split-head>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     @foreach ($others as $o)<x-stay-card :stay="$o" />@endforeach
                 </div>

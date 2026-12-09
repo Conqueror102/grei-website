@@ -39,6 +39,7 @@ class SiteTest extends TestCase
     public function test_property_viewing_request_is_stored_and_sent(): void
     {
         Notification::fake();
+        config(['grei.enquiries_to' => 'team@greigroup.test']);
         $property = Property::firstWhere('slug', 'the-meridian-residence');
 
         $this->from('/real-estate/'.$property->slug)->post('/enquiries', [
@@ -51,21 +52,16 @@ class SiteTest extends TestCase
         Notification::assertSentOnDemand(NewEnquiry::class);
     }
 
-    public function test_stay_request_records_dates_and_quote(): void
+    public function test_stay_request_rejects_past_dates_before_handoff(): void
     {
-        Notification::fake();
-        $stay = Stay::firstWhere('slug', 'the-gold-suite'); // 320/night, min 2
-
+        $stay = Stay::firstWhere('slug', 'the-gold-suite');
+        $this->freezeTime();
+        config(['grei.contact.whatsapp' => '2348031234567']);
         $this->post("/stays/{$stay->slug}/request", [
-            'check_in' => now()->addDays(10)->toDateString(),
-            'check_out' => now()->addDays(13)->toDateString(),
-            'guests' => 2, 'purpose' => 'business',
-            'name' => 'Ada Test', 'email' => 'ada@example.com',
-        ])->assertRedirect("/stays/{$stay->slug}")->assertSessionHas('stay_requested');
-
-        $meta = Enquiry::sole()->meta;
-        $this->assertSame(3, $meta['nights']);
-        $this->assertSame(960, $meta['estimated_total']);
+            'check_in' => now()->subDay()->toDateString(),
+            'check_out' => now()->addDays(3)->toDateString(), 'guests' => 2,
+        ])->assertSessionHasErrors('check_in');
+        $this->assertDatabaseCount('enquiries', 0);
     }
 
     public function test_stay_request_enforces_minimum_nights_and_capacity(): void

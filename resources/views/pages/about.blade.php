@@ -53,7 +53,7 @@
         </div>
     </section>
 
-    <x-feature title="Work with<br>GREI" :image="config('grei.images.about_team')" button="Free consult" modal="modal-consult" pad="pt-20 pb-20 md:pb-28">
+    <x-feature title="Work with<br>GREI" :image="config('grei.images.about_team')" button="Free phone consult" modal="modal-consult" pad="pt-20 pb-20 md:pb-28">
         Homeowners, investors, private and corporate clients, and executive travellers. Tell us what you need and we'll take it from there.
     </x-feature>
 </x-layouts.app>

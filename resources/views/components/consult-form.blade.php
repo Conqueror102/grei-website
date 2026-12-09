@@ -1,10 +1,14 @@
-@props(['intro' => null, 'topic' => null, 'type' => 'general', 'subjectId' => null, 'listing' => false, 'date' => true, 'submit' => 'Confirm Request', 'cancel' => true, 'message' => null, 'messageLabel' => 'Preferences'])
+@props(['bookingType' => null, 'intro' => null, 'topic' => null, 'type' => 'general', 'subjectId' => null, 'listing' => false, 'date' => true, 'submit' => 'Confirm Request', 'cancel' => true, 'message' => null, 'messageLabel' => 'Preferences'])
 {{-- Zenith ConsultationModal form, posting to Laravel --}}
 <form method="POST" action="{{ route('enquiries.store') }}" class="space-y-4">
     @csrf
     <input type="hidden" name="type" value="{{ $type }}">
     @if ($subjectId)<input type="hidden" name="subject_id" value="{{ $subjectId }}">@endif
     @if ($topic)<input type="hidden" name="topic" value="{{ $topic }}">@endif
+    @if ($bookingType)
+        <input type="hidden" name="booking_type" value="{{ $bookingType }}">
+        <input type="hidden" name="format" value="Phone">
+    @endif
     <div class="hidden" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
     @if ($intro)
@@ -35,8 +39,8 @@
 
     <div class="grid grid-cols-1 {{ $listing || $type === 'interior' ? 'sm:grid-cols-2' : '' }} gap-4">
         <div>
-            <label class="zr-label">Phone (Optional)</label>
-            <input type="tel" name="phone" placeholder="+234 800 000 0000" class="zr-input" autocomplete="tel">
+            <label class="zr-label">Phone {{ $bookingType ? '' : '(Optional)' }}</label>
+            <input type="tel" name="phone" @required($bookingType) placeholder="+234 800 000 0000" class="zr-input" autocomplete="tel">
         </div>
         @if ($listing)
             <div>

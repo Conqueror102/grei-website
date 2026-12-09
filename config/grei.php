@@ -17,8 +17,9 @@ return [
     'purpose' => 'To elevate the way people discover, create and experience spaces.',
 
     'contact' => [
-        'email' => env('GREI_EMAIL', 'hello@grei.example'),
-        'phone' => env('GREI_PHONE', '+000 000 000 0000'),
+        'email' => env('GREI_EMAIL', ''),
+        'phone' => env('GREI_PHONE', ''),
+        'whatsapp' => env('GREI_WHATSAPP_NUMBER', ''),
         'address' => env('GREI_ADDRESS', 'Studio address to be confirmed'),
         'hours' => 'Monday to Friday, 9:00 to 18:00',
     ],
@@ -29,12 +30,14 @@ return [
     ],
 
     'socials' => [
-        'instagram' => env('GREI_INSTAGRAM', '#'),
-        'linkedin' => env('GREI_LINKEDIN', '#'),
+        'group' => env('GREI_GROUP_SOCIAL_URL', ''),
+        'design' => env('GREI_DESIGN_SOCIAL_URL', ''),
+        'instagram' => env('GREI_INSTAGRAM', ''),
+        'linkedin' => env('GREI_LINKEDIN', ''),
     ],
 
     // Where enquiries are sent. Mail uses the app's MAIL_* settings (log driver by default).
-    'enquiries_to' => env('GREI_ENQUIRIES_TO', env('GREI_EMAIL', 'hello@grei.example')),
+    'enquiries_to' => env('GREI_ENQUIRIES_TO', env('GREI_EMAIL', '')),
 
     // Page-level imagery (Unsplash photo ids).
     'images' => [

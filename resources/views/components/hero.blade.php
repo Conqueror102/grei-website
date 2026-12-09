@@ -1,6 +1,6 @@
 @props([
     'title', 'text' => null, 'cta' => null, 'modal' => null, 'href' => null, 'image' => null, 'alt' => '',
-    'eyebrow' => null, 'icon' => 'sparkle', 'chips' => [], 'card' => [], 'framed' => false, 'slides' => [], 'overlayId' => null,
+    'tagline' => null, 'cardId' => null, 'cardLinks' => [], 'eyebrow' => null, 'icon' => 'sparkle', 'chips' => [], 'card' => [], 'framed' => false, 'slides' => [], 'overlayId' => null,
 ])
 {{-- Zenith Hero: editorial split + architectural stage.
      Every page uses this one hero so they stay consistent:
@@ -13,6 +13,9 @@
                     <span class="hero-label"><i class="ph-duotone ph-{{ $icon }}"></i>{{ $eyebrow }}</span>
                 @endif
                 <h1 class="{{ $eyebrow ? 'mt-5' : '' }} text-[clamp(2.45rem,4.7vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#111111] max-w-[720px]">{!! $title !!}</h1>
+                @if ($tagline)
+                    <p class="mt-5 max-w-[540px] text-[15px] sm:text-[17px] leading-[1.5] text-[#6E6E6E]">{{ $tagline }}</p>
+                @endif
                 @if ($cta)
                     <div class="mt-7 md:mt-8">
                         <a href="{{ $href ?? '#' }}" @if($modal) data-open-modal="{{ $modal }}" @endif class="zr-btn-hero focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111111]">{{ $cta }}</a>
@@ -50,12 +53,9 @@
                         <div class="hero-overlay hidden md:block">{{ $overlay }}</div>
                     @elseif (count($card))
                         <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/0 to-transparent pointer-events-none"></div>
-                        <div class="hero-card">
+                        <div @if($cardId) id="{{ $cardId }}" tabindex="-1" @endif class="hero-card scroll-mt-28">
                             @foreach ($card as $i => [$cardIcon, $cardTitle, $cardSub])
-                                <div class="hero-card-item" style="--i: {{ $i }}">
-                                    <i class="ph-duotone ph-{{ $cardIcon }}"></i>
-                                    <span><b>{{ $cardTitle }}</b><span>{{ $cardSub }}</span></span>
-                                </div>
+                                <x-hero-service-item :icon="$cardIcon" :title="$cardTitle" :subtitle="$cardSub" :href="$cardLinks[$i] ?? null" :order="$i" />
                             @endforeach
                         </div>
                     @endif
@@ -69,14 +69,11 @@
                 <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-12 sm:h-16 bg-gradient-to-b from-white via-white/70 to-transparent z-10"></div>
                 <x-img :src="$image" :alt="$alt" :eager="true" :w="2000" class="w-full h-auto block object-cover aspect-[16/9] max-h-[760px]" />
                 @if (count($card))
-                    <div class="absolute inset-x-0 bottom-5 md:bottom-10 z-10">
+                    <div class="absolute inset-x-0 bottom-5 md:bottom-10 z-10 {{ $cardId ? 'hero-service-wrap' : '' }}">
                       <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-                        <div class="hero-card hero-card-float">
+                        <div @if($cardId) id="{{ $cardId }}" tabindex="-1" @endif class="hero-card hero-card-float scroll-mt-28">
                             @foreach ($card as $i => [$cardIcon, $cardTitle, $cardSub])
-                                <div class="hero-card-item" style="--i: {{ $i }}">
-                                    <i class="ph-duotone ph-{{ $cardIcon }}"></i>
-                                    <span><b>{{ $cardTitle }}</b><span>{{ $cardSub }}</span></span>
-                                </div>
+                                <x-hero-service-item :icon="$cardIcon" :title="$cardTitle" :subtitle="$cardSub" :href="$cardLinks[$i] ?? null" :order="$i" />
                             @endforeach
                         </div>
                       </div>

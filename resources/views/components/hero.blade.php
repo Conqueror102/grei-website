@@ -12,7 +12,7 @@
                 @if ($eyebrow)
                     <span class="hero-label"><i class="ph-duotone ph-{{ $icon }}"></i>{{ $eyebrow }}</span>
                 @endif
-                <h1 class="{{ $eyebrow ? 'mt-5' : '' }} text-[clamp(2.45rem,4.7vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#111111] max-w-[720px]">{!! $title !!}</h1>
+                <h1 class="{{ $eyebrow ? 'mt-5' : '' }} text-[clamp(2.45rem,4.7vw,4.35rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#111111] max-w-[720px]">{!! \App\Support\PageContent::safeTitle($title) !!}</h1>
                 @if ($tagline)
                     <p class="mt-5 max-w-[540px] text-[15px] sm:text-[17px] leading-[1.5] text-[#6E6E6E]">{{ $tagline }}</p>
                 @endif

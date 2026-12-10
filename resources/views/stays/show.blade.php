@@ -4,7 +4,7 @@
     $prepared = session('stay_enquiry_message');
     $sym = config('grei.currency.symbol');
 @endphp
-<x-layouts.app :title="$s->title" :description="$s->summary">
+<x-layouts.app :content-record="$s" :admin-preview="$adminPreview ?? false" :title="$s->title" :description="$s->summary">
     <section class="bg-white">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12 pt-8 md:pt-12 pb-16">
             <x-back-link :href="route('stays.index')">All stays</x-back-link>

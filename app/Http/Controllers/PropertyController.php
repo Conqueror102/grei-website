@@ -16,7 +16,7 @@ class PropertyController extends Controller
             'city' => ['nullable', 'string', 'max:60'],
         ]);
 
-        $properties = Property::ordered()
+        $properties = Property::published()->ordered()
             ->when($filters['category'] ?? null, fn ($q, $v) => $q->where('category', $v))
             ->when($filters['type'] ?? null, fn ($q, $v) => $q->where('listing_type', $v))
             ->when($filters['city'] ?? null, fn ($q, $v) => $q->where('city', $v))
@@ -25,7 +25,7 @@ class PropertyController extends Controller
         return view('real-estate.index', [
             'properties' => $properties,
             'filters' => $filters,
-            'cities' => Property::query()->distinct()->orderBy('city')->pluck('city'),
+            'cities' => Property::published()->distinct()->orderBy('city')->pluck('city'),
         ]);
     }
 
@@ -33,7 +33,7 @@ class PropertyController extends Controller
     {
         return view('real-estate.show', [
             'property' => $property,
-            'related' => Property::ordered()->whereKeyNot($property->id)->where('category', $property->category)->take(3)->get(),
+            'related' => Property::published()->ordered()->whereKeyNot($property->id)->where('category', $property->category)->take(3)->get(),
         ]);
     }
 }

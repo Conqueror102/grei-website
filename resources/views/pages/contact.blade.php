@@ -1,9 +1,9 @@
 @php($topics = ['property' => 'Property enquiry', 'interiors' => 'Interior design', 'stays' => 'Short stay', 'corporate' => 'Corporate stays'])
-<x-layouts.app title="Contact" description="Book a private consultation with GREI.">
-    <x-hero title="Book a private<br>consultation" cta="Book a call" modal="modal-call" :framed="true"
+<x-layouts.app :admin-preview="$adminPreview ?? false" :title="\App\Support\PageContent::get('contact', 'copy_001')" :description="\App\Support\PageContent::get('contact', 'copy_002')">
+    <x-hero :title="\App\Support\PageContent::get('contact', 'copy_003')" cta="Book a call" modal="modal-call" :framed="true"
         :image="config('grei.images.contact')" alt="Sunlit meeting room with a long timber table and floor-to-ceiling windows"
-        eyebrow="Contact GREI" icon="chats-circle"
-        text="Tell us a little about what you have in mind. A GREI advisor will reply within one working day."
+        :eyebrow="\App\Support\PageContent::get('contact', 'copy_004')" icon="chats-circle"
+        :text="\App\Support\PageContent::get('contact', 'copy_005')"
         :chips="[['envelope-simple', 'Email'], ['phone', 'Phone'], ['whatsapp-logo', 'WhatsApp chat']]"
         :card="[['clock', 'Reply in one day', 'Monday to Friday'], ['user-circle', 'A named advisor', 'One point of contact'], ['shield-check', 'No obligation', 'Just a conversation']]" />
 

@@ -1,8 +1,8 @@
-<x-layouts.app title="Stays" description="Premium stays for business and leisure, with furnished residences for short and extended visits.">
-    <x-hero title="Premium stays for<br>business and leisure" cta="Find a stay" href="#stay-search" overlay-id="stay-search" :framed="true"
+<x-layouts.app :admin-preview="$adminPreview ?? false" :title="\App\Support\PageContent::get('stays', 'copy_001')" :description="\App\Support\PageContent::get('stays', 'copy_002')">
+    <x-hero :title="\App\Support\PageContent::get('stays', 'copy_003')" cta="Find a stay" href="#stay-search" overlay-id="stay-search" :framed="true"
         :image="config('grei.images.stays_page')" alt="Bright bedroom with a padded headboard and an en-suite beyond"
-        eyebrow="GREI Stays" icon="bed"
-        text="Discover furnished apartments and residences for business trips, holidays, family visits and extended stays, combining comfort, convenience and attentive hospitality."
+        :eyebrow="\App\Support\PageContent::get('stays', 'copy_004')" icon="bed"
+        :text="\App\Support\PageContent::get('stays', 'copy_005')"
         :chips="[['wifi-high', 'Comfort and convenience'], ['lightning', 'Uninterrupted power'], ['headset', 'Attentive hospitality']]">
         <x-slot:overlay>
             <form method="GET" action="{{ route('stays.index') }}" class="stays-search">
@@ -38,8 +38,8 @@
                 @empty
                     <div class="md:col-span-3 bg-white border border-[#EAEAEA] p-12 text-center">
                         <i class="ph-duotone ph-bed text-[32px] text-[#8C8C8C]"></i>
-                        <p class="mt-3 text-[15px] font-medium">No residences match those details.</p>
-                        <p class="mt-1 text-[13px] text-[#737373]">Try fewer guests or another location, or ask us. We often have more on request.</p>
+                        <p class="mt-3 text-[15px] font-medium">{{ \App\Support\PageContent::get('stays', 'copy_007') }}</p>
+                        <p class="mt-1 text-[13px] text-[#737373]">{{ \App\Support\PageContent::get('stays', 'copy_008') }}</p>
                         <button type="button" data-open-modal="modal-call" class="zr-btn-outline mt-6">Ask the stays team</button>
                     </div>
                 @endforelse
@@ -47,7 +47,7 @@
         </div>
     </section>
 
-    <x-feature title="Corporate<br>accommodation" :image="config('grei.images.stays_hero')" button="Book a call" modal="modal-call" pad="pt-20 md:pt-28 pb-20 md:pb-28">
-        Long stays and relocation housing for visiting executives and teams, with one point of contact and monthly invoicing.
+    <x-feature :title="\App\Support\PageContent::get('stays', 'copy_006')" :image="config('grei.images.stays_hero')" button="Book a call" modal="modal-call" pad="pt-20 md:pt-28 pb-20 md:pb-28">
+        {{ \App\Support\PageContent::get('stays', 'copy_009') }}
     </x-feature>
 </x-layouts.app>

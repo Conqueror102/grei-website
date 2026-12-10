@@ -42,7 +42,7 @@ Guests select a residence and dates, see an indicative estimate, and send a pref
 
 ## Not built yet
 
-- Listing, media and enquiry management screens beyond the admin access foundation.
+- Production email delivery, confirmed owner/staff accounts and server cron activation.
 - Real content, photography and contact details.
 
 ## December meeting revisions
@@ -63,4 +63,13 @@ After configuring working email delivery, run `php artisan grei:invite-owner own
 
 Owners can invite staff, change roles, suspend accounts, revoke sessions and read the audit log. Staff access changes require password confirmation. Editors and enquiry staff cannot access owner-only screens. Sessions expire after 30 minutes idle or 8 hours overall; access changes and password resets invalidate existing sessions. The final active owner cannot be suspended or demoted.
 
-This milestone includes authentication and staff administration. Listing management, uploads, editable site settings and enquiry assignment are subsequent milestones. Before production activation, verify real email delivery, MFA and recovery, persistent atomic cache locks, backup restoration and the permission tests on a separate staging environment. Keep the database, environment and backups outside the public document root.
+The admin includes draft and publication workflows for properties, projects, stays and page content; a private image library; owner-controlled business settings; and an enquiry inbox with assignments, private notes, follow-ups, delivery retries and guarded CSV exports. Editors prepare drafts; owners confirm their password to publish. Revision restoration creates a draft, concurrent edits are rejected, and old listing URLs redirect to the current published record. Before production activation, verify real email delivery, MFA and recovery, persistent atomic cache locks, backup restoration and the permission tests on a separate staging environment. Keep the database, environment and backups outside the public document root.
+
+
+The Overview page shows counts for the signed-in role and owner-only operational issues. Set the cPanel cron command to run `php /path/to/artisan schedule:run` every minute, using the same PHP 8.4+ runtime and application account as the site. The scheduler drains the configured queue in bounded runs, checks operational issues every five minutes and creates a site backup daily at 02:00 in the application timezone. Use a shared persistent cache with atomic locks (database or Redis) and a queue connection supported by the host. Keep `APP_DEBUG=false`, HTTPS, the public document root and writable private storage in production.
+
+Run `php artisan grei:backup` to create a verified private ZIP under `storage/app/private/site-backups`. It contains a consistent SQLite database snapshot, managed image files and SHA-256 checksums; a failed partial archive is never counted as a successful backup. Run `php artisan grei:restore-backup BACKUP-FILENAME.zip` to restore into a new isolated private directory and verify database integrity and image checksums. This command leaves the running database intact. The current backup implementation supports SQLite; configure engine-specific backups before changing database engines. Preserve `APP_KEY` separately in protected hosting configuration so encrypted MFA secrets remain recoverable. Copy backups off-host through the hosting backup service and set retention after the owner confirms recovery targets. Enquiry deletion and automatic personal-data retention remain disabled pending the owner's retention policy.
+
+Media accepts JPEG, PNG and WebP up to 8 MB and 10 million pixels. Server-side decoding and WebP re-encoding remove embedded metadata and use random filenames. Original uploads and private derivatives never enter the Git release directory; only images referenced by currently published content are delivered publicly. Images used in drafts or revision history cannot be trashed. The image editor supports cropping; upload a replacement and select it in a content draft to replace a published image safely.
+
+Production activation requires a separate staging check, real invitation/reset delivery, a confirmed owner with MFA and securely stored single-use recovery codes, a verified backup/isolated restore, scheduler and queue activation, and the complete permission regression suite. Password resets retain MFA. Recovery uses the account's recovery codes; there is no public MFA bypass. Stage the tested commit before enabling the production admin flag.

@@ -6,6 +6,7 @@ use App\AdminRole;
 use App\Models\AdminInvitation;
 use App\Models\User;
 use App\Notifications\AdminInvitationNotification;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -33,7 +34,8 @@ class AdminInvitations
         $invitation = Cache::lock('grei-admin-invitations', 15)->block(5, function () use ($email, $role, $actor, $token): AdminInvitation {
             return DB::transaction(function () use ($email, $role, $actor, $token): AdminInvitation {
                 if (! $actor && ($role !== AdminRole::Owner || User::where('admin_role', 'owner')->where('is_active', true)->exists()
-                    || AdminInvitation::where('role', 'owner')->whereNull('accepted_at')->whereNull('cancelled_at')->where('expires_at', '>', now())->exists())) {
+                    || AdminInvitation::where('role', 'owner')->whereNull('accepted_at')->whereNull('cancelled_at')->where('expires_at', '>', now())
+                        ->where(fn (Builder $query) => $query->where('email', '!=', $email)->orWhere('delivery_status', '!=', 'failed'))->exists())) {
                     throw ValidationException::withMessages(['email' => 'An owner account or pending owner invitation already exists. Use the owner account to manage staff.']);
                 }
                 if (User::where('email', $email)->exists()) {

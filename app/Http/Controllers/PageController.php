@@ -11,10 +11,10 @@ class PageController extends Controller
     public function home()
     {
         return view('pages.home', [
-            'properties' => Property::ordered()->take(3)->get(),
-            'project' => Project::ordered()->first(),
-            'projects' => Project::ordered()->skip(1)->take(2)->get(),
-            'stays' => Stay::ordered()->take(3)->get(),
+            'properties' => Property::published()->ordered()->take(3)->get(),
+            'project' => Project::published()->ordered()->first(),
+            'projects' => Project::published()->ordered()->skip(1)->take(2)->get(),
+            'stays' => Stay::published()->ordered()->take(3)->get(),
         ]);
     }
 

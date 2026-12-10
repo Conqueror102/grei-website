@@ -1,5 +1,5 @@
 @php($p = $property)
-<x-layouts.app :title="$p->title" :description="$p->summary">
+<x-layouts.app :content-record="$p" :admin-preview="$adminPreview ?? false" :title="$p->title" :description="$p->summary">
     <section class="bg-white">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12 pt-8 md:pt-12 pb-16">
             <x-back-link :href="route('real-estate.index')">All properties</x-back-link>

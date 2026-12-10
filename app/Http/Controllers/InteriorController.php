@@ -15,7 +15,7 @@ class InteriorController extends Controller
         ])['sector'] ?? null;
 
         return view('interiors.index', [
-            'projects' => Project::ordered()->when($sector, fn ($q) => $q->where('sector', $sector))->get(),
+            'projects' => Project::published()->ordered()->when($sector, fn ($q) => $q->where('sector', $sector))->get(),
             'sector' => $sector,
         ]);
     }
@@ -24,7 +24,7 @@ class InteriorController extends Controller
     {
         return view('interiors.show', [
             'project' => $project,
-            'next' => Project::ordered()->whereKeyNot($project->id)->first(),
+            'next' => Project::published()->ordered()->whereKeyNot($project->id)->first(),
         ]);
     }
 }

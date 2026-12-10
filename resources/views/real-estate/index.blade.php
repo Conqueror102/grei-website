@@ -1,8 +1,8 @@
-<x-layouts.app title="Real Estate" description="Residential, commercial and investment property, advised privately by GREI.">
-    <x-hero title="Discover property you<br>truly belong in" cta="Book a call" modal="modal-call" :framed="true"
+<x-layouts.app :admin-preview="$adminPreview ?? false" :title="\App\Support\PageContent::get('real-estate', 'copy_001')" :description="\App\Support\PageContent::get('real-estate', 'copy_002')">
+    <x-hero :title="\App\Support\PageContent::get('real-estate', 'copy_003')" cta="Book a call" modal="modal-call" :framed="true"
         :image="config('grei.images.real_estate_page')" alt="White contemporary villa with an infinity pool and lawn"
-        eyebrow="GREI Real Estate" icon="house-line"
-        text="Residential, commercial and investment opportunities, many offered privately. Tell us your brief and a consultant curates a shortlist for you."
+        :eyebrow="\App\Support\PageContent::get('real-estate', 'copy_004')" icon="house-line"
+        :text="\App\Support\PageContent::get('real-estate', 'copy_005')"
         :chips="[['house', 'Residential'], ['storefront', 'Commercial'], ['chart-line-up', 'Investment']]"
         :card="[['lock-key', 'Off-market access', 'Many homes never listed'], ['magnifying-glass', 'Due diligence', 'Checked before you view'], ['handshake', 'Private viewings', 'On your schedule']]" />
 
@@ -44,8 +44,8 @@
                 @empty
                     <div class="md:col-span-3 bg-white border border-[#EAEAEA] p-12 text-center">
                         <i class="ph-duotone ph-magnifying-glass text-[32px] text-[#8C8C8C]"></i>
-                        <p class="mt-3 text-[15px] font-medium">Nothing listed that matches, yet.</p>
-                        <p class="mt-1 text-[13px] text-[#737373]">Much of our portfolio is offered privately. Ask a consultant.</p>
+                        <p class="mt-3 text-[15px] font-medium">{{ \App\Support\PageContent::get('real-estate', 'copy_007') }}</p>
+                        <p class="mt-1 text-[13px] text-[#737373]">{{ \App\Support\PageContent::get('real-estate', 'copy_008') }}</p>
                         <button type="button" data-open-modal="modal-consult" class="zr-btn-outline mt-6">Free phone consult</button>
                     </div>
                 @endforelse
@@ -53,8 +53,8 @@
         </div>
     </section>
 
-    <x-feature title="Off-market<br>opportunities" :image="config('grei.images.real_estate_hero')" button="Free phone consult" modal="modal-consult">
-        Consultants curate custom lists of vetted homes and assets. Title checks, valuation and private viewings handled for you, then hand over to GREI Interiors or GREI Stays.
+    <x-feature :title="\App\Support\PageContent::get('real-estate', 'copy_006')" :image="config('grei.images.real_estate_hero')" button="Free phone consult" modal="modal-consult">
+        {{ \App\Support\PageContent::get('real-estate', 'copy_009') }}
     </x-feature>
 
     @foreach ($properties as $property)

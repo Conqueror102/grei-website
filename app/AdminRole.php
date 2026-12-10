@@ -25,7 +25,7 @@ enum AdminRole: string
     public function permissions(): array
     {
         return match ($this) {
-            self::Owner => ['staff.manage', 'audit.view', 'settings.manage', 'content.edit', 'content.publish', 'media.manage', 'enquiries.view', 'enquiries.assigned'],
+            self::Owner => ['staff.manage', 'audit.view', 'settings.manage', 'content.edit', 'content.publish', 'media.manage', 'enquiries.view', 'enquiries.assigned', 'enquiries.export'],
             self::Editor => ['content.edit', 'media.manage'],
             self::Enquiries => ['enquiries.assigned'],
         };

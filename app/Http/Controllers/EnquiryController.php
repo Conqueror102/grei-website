@@ -5,9 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Enquiry;
 use App\Models\Project;
 use App\Models\Property;
-use App\Notifications\NewEnquiry;
+use App\Support\EnquiryManager;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 
 class EnquiryController extends Controller
@@ -44,7 +43,7 @@ class EnquiryController extends Controller
 
         $subject = null;
         if (($data['subject_id'] ?? null) && isset(self::SUBJECTS[$data['type']])) {
-            $subject = self::SUBJECTS[$data['type']]::find($data['subject_id']);
+            $subject = self::SUBJECTS[$data['type']]::published()->findOrFail($data['subject_id']);
         }
 
         $enquiry = Enquiry::create([
@@ -68,9 +67,7 @@ class EnquiryController extends Controller
             ]),
         ]);
 
-        if (filter_var(config('grei.enquiries_to'), FILTER_VALIDATE_EMAIL)) {
-            Notification::route('mail', config('grei.enquiries_to'))->notify(new NewEnquiry($enquiry));
-        }
+        app(EnquiryManager::class)->notify($enquiry);
 
         return back()->with('enquiry_sent', true);
     }

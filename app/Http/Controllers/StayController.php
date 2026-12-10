@@ -24,7 +24,7 @@ class StayController extends Controller
             'guests' => ['nullable', 'integer', 'min:1', 'max:20'],
         ]);
 
-        $stays = Stay::ordered()
+        $stays = Stay::published()->ordered()
             ->when($search['city'] ?? null, fn ($q, $v) => $q->where('city', $v))
             ->when($search['guests'] ?? null, fn ($q, $v) => $q->where('max_guests', '>=', $v))
             ->get();
@@ -39,7 +39,7 @@ class StayController extends Controller
         return view('stays.index', [
             'stays' => $stays,
             'search' => $search,
-            'cities' => Stay::query()->distinct()->orderBy('city')->pluck('city'),
+            'cities' => Stay::published()->distinct()->orderBy('city')->pluck('city'),
             'mode' => $this->booking->mode(),
         ]);
     }
@@ -49,7 +49,7 @@ class StayController extends Controller
         return view('stays.show', [
             'stay' => $stay,
             'mode' => $this->booking->mode(),
-            'others' => Stay::ordered()->whereKeyNot($stay->id)->take(2)->get(),
+            'others' => Stay::published()->ordered()->whereKeyNot($stay->id)->take(2)->get(),
         ]);
     }
 

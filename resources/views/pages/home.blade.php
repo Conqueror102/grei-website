@@ -1,16 +1,16 @@
-<x-layouts.app>
-    <x-hero title="Discover. Create.<br>Experience." tagline="A considered approach to property, interiors and living." cta="Explore GREI" href="#grei-services" card-id="grei-services" :image="config('grei.images.home_hero')"
-        eyebrow="GREI GROUP · PROPERTY · INTERIORS · STAYS" icon="buildings"
+<x-layouts.app :admin-preview="$adminPreview ?? false">
+    <x-hero :title="\App\Support\PageContent::get('home', 'copy_001')" :tagline="\App\Support\PageContent::get('home', 'copy_002')" cta="Explore GREI" href="#grei-services" card-id="grei-services" :image="config('grei.images.home_hero')"
+        :eyebrow="\App\Support\PageContent::get('home', 'copy_003')" icon="buildings"
         :card="[['house-line', 'Property', 'Buy, sell, invest'], ['armchair', 'Interiors', 'Design and build'], ['bed', 'Stays', 'Furnished residences']]"
         :card-links="[route('real-estate.index'), route('interiors.index'), route('stays.index')]"
         alt="Contemporary dark two-storey residence with glazed facade and landscaped driveway"
-        text="GREI brings together real estate, interior design and hospitality, offering an integrated approach to exceptional spaces and personalised service." />
+        :text="\App\Support\PageContent::get('home', 'copy_004')" />
 
     {{-- Discover real estate: Zenith featured properties --}}
     <section id="properties-section" class="bg-[#F5F5F5] pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-            <x-split-head title="Guiding you toward<br>your next property">
-                Residential, commercial and investment opportunities, advised privately. Our vision bridges balance, design and attention so every client owns a space that reflects their values.
+            <x-split-head :title="\App\Support\PageContent::get('home', 'copy_005')">
+                {{ \App\Support\PageContent::get('home', 'copy_010') }}
                 <x-slot:after>
                     <a href="{{ route('real-estate.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">View all properties</a>
                 </x-slot:after>
@@ -24,16 +24,16 @@
     </section>
 
     {{-- Exclusive collection, as in Zenith --}}
-    <x-feature id="exclusive-collection" title="Exclusive<br>collection" :image="config('grei.images.pillar_real_estate')" button="Free phone consult" modal="modal-consult"
+    <x-feature id="exclusive-collection" :title="\App\Support\PageContent::get('home', 'copy_006')" :image="config('grei.images.pillar_real_estate')" button="Free phone consult" modal="modal-consult"
         alt="Sculptural white residence framed by olive trees">
-        Consultants curate custom lists of vetted homes and investment opportunities, many never publicly listed. Private viewings and full due diligence included.
+        {{ \App\Support\PageContent::get('home', 'copy_011') }}
     </x-feature>
 
     {{-- Transform interiors --}}
     <section class="bg-white pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-            <x-split-head title="Interiors designed around<br>how you live and work">
-                From residential and commercial interiors to bespoke furnishings and complete transformations, GREI Designs creates functional, distinctive spaces tailored to each client’s needs.
+            <x-split-head :title="\App\Support\PageContent::get('home', 'copy_007')">
+                {{ \App\Support\PageContent::get('home', 'copy_012') }}
                 <x-slot:after>
                     <a href="{{ route('interiors.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">See the portfolio</a>
                 </x-slot:after>
@@ -49,8 +49,8 @@
     {{-- Experience stays --}}
     <section class="bg-[#F5F5F5] pt-20 md:pt-24 pb-16 md:pb-20">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12">
-            <x-split-head title="Premium stays for<br>business and leisure">
-                Discover a selection of furnished residences designed for comfort, convenience and an elevated short-stay experience.
+            <x-split-head :title="\App\Support\PageContent::get('home', 'copy_008')">
+                {{ \App\Support\PageContent::get('home', 'copy_013') }}
                 <x-slot:after>
                     <a href="{{ route('stays.index') }}" class="mt-2 inline-block text-[12px] font-medium text-[#111111] underline underline-offset-4 hover:text-[#525252]">All stays</a>
                 </x-slot:after>
@@ -63,9 +63,9 @@
         </div>
     </section>
 
-    <x-feature title="Corporate<br>accommodation" :image="config('grei.images.pillar_stays')" button="Book a call" modal="modal-call" :reverse="true"
+    <x-feature :title="\App\Support\PageContent::get('home', 'copy_009')" :image="config('grei.images.pillar_stays')" button="Book a call" modal="modal-call" :reverse="true"
         alt="Calm hotel-style bedroom with neutral linens">
-        Long stays and relocation housing for visiting executives and teams, with one point of contact, preferred rates and monthly invoicing.
+        {{ \App\Support\PageContent::get('home', 'copy_014') }}
     </x-feature>
 
     {{-- Closing call to action: full-photo glass carousel across the three pillars --}}

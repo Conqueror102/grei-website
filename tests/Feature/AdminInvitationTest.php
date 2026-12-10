@@ -102,4 +102,16 @@ class AdminInvitationTest extends TestCase
 
         return $token;
     }
+
+    public function test_first_owner_can_retry_delivery_to_the_same_email_after_mail_failure(): void
+    {
+        Notification::fake();
+        $invitation = AdminInvitation::factory()->create(['email' => 'owner@greigroup.test', 'role' => 'owner', 'delivery_status' => 'failed']);
+        $oldHash = $invitation->token_hash;
+        $this->artisan('grei:invite-owner', ['email' => 'owner@greigroup.test'])->assertSuccessful();
+        $this->assertDatabaseCount('admin_invitations', 1);
+        $this->assertNotSame($oldHash, $invitation->fresh()->token_hash);
+        $this->assertSame('sent', $invitation->fresh()->delivery_status);
+        $this->assertDatabaseCount('users', 0);
+    }
 }

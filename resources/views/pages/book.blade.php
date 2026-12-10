@@ -3,49 +3,49 @@
         'call' => [
             'tab' => 'Advisory call',
             'icon' => 'phone-call',
-            'eyebrow' => 'Private advisory call',
-            'title' => 'Book time with<br>a GREI advisor',
-            'lead' => 'A free 20-30 minute phone conversation about the property you want, the space you are shaping or the stay you need. Physical consultations are quoted separately.',
+            'eyebrow' => \App\Support\PageContent::get('book', 'consult_001'),
+            'title' => \App\Support\PageContent::get('book', 'consult_002'),
+            'lead' => \App\Support\PageContent::get('book', 'consult_003'),
             'topic' => 'Advisory call',
             'submit' => 'Request my call',
             'image' => config('grei.images.book_call'),
-            'alt' => 'Contemporary residence at dusk with glazed facade',
+            'alt' => \App\Support\PageContent::get('book', 'consult_010'),
             'steps' => [
-                ['calendar-check', 'Pick a day and time', 'Choose what suits you. We confirm by email within one working day.'],
-                ['chats-circle', 'Talk it through', 'Your advisor listens, asks the right questions and gives honest advice.'],
-                ['list-checks', 'Get a clear next step', 'A shortlist, a design brief or a stay proposal, sent after the call.'],
+                ['calendar-check', 'Pick a day and time', \App\Support\PageContent::get('book', 'consult_011')],
+                ['chats-circle', 'Talk it through', \App\Support\PageContent::get('book', 'consult_012')],
+                ['list-checks', 'Get a clear next step', \App\Support\PageContent::get('book', 'consult_013')],
             ],
         ],
         'consult' => [
             'tab' => 'Free phone consult',
             'icon' => 'compass-tool',
-            'eyebrow' => 'Free introductory phone consultation',
-            'title' => 'Plan your next<br>space with us',
-            'lead' => 'Tell us what you are looking for during a free 20-30 minute introductory phone consultation. Discuss your brief and next steps with GREI. In-person design consultations are billed separately.',
-            'topic' => 'Free introductory phone consultation',
+            'eyebrow' => \App\Support\PageContent::get('book', 'consult_004'),
+            'title' => \App\Support\PageContent::get('book', 'consult_005'),
+            'lead' => \App\Support\PageContent::get('book', 'consult_006'),
+            'topic' => \App\Support\PageContent::get('book', 'consult_014'),
             'submit' => 'Request my phone consultation',
             'image' => config('grei.images.book_consult'),
-            'alt' => 'Warm, layered living room designed by an interiors studio',
+            'alt' => \App\Support\PageContent::get('book', 'consult_015'),
             'steps' => [
-                ['note-pencil', 'Share your brief', 'Budget, location, style and timing. As much or as little as you know.'],
-                ['magnifying-glass', 'We curate', 'Vetted homes, design concepts or residences, many never publicly listed.'],
-                ['phone', 'Talk through the options', 'Walk through the options with your consultant by phone. Physical consultations are quoted separately.'],
+                ['note-pencil', 'Share your brief', \App\Support\PageContent::get('book', 'consult_016')],
+                ['magnifying-glass', 'We curate', \App\Support\PageContent::get('book', 'consult_017')],
+                ['phone', 'Talk through the options', \App\Support\PageContent::get('book', 'consult_018')],
             ],
         ],
         'list' => [
             'tab' => 'List a property',
             'icon' => 'house-line',
-            'eyebrow' => 'Sell, let or place with GREI',
-            'title' => 'List your property<br>with GREI',
-            'lead' => 'Selling, letting, or placing your home into GREI Stays? Book a valuation and an advisor will visit, assess and advise on the best route.',
+            'eyebrow' => \App\Support\PageContent::get('book', 'consult_007'),
+            'title' => \App\Support\PageContent::get('book', 'consult_008'),
+            'lead' => \App\Support\PageContent::get('book', 'consult_009'),
             'topic' => 'List a property',
             'submit' => 'Book a valuation',
             'image' => config('grei.images.book_list'),
-            'alt' => 'Sculptural white villa framed by olive trees',
+            'alt' => \App\Support\PageContent::get('book', 'consult_019'),
             'steps' => [
-                ['map-pin-line', 'Tell us about it', 'Location, size and whether you want to sell, let or host stays.'],
-                ['clipboard-text', 'Valuation visit', 'An advisor assesses the property and the market around it.'],
-                ['rocket-launch', 'Go to market', 'Photography, styling and private buyers or guests, handled for you.'],
+                ['map-pin-line', 'Tell us about it', \App\Support\PageContent::get('book', 'consult_020')],
+                ['clipboard-text', 'Valuation visit', \App\Support\PageContent::get('book', 'consult_021')],
+                ['rocket-launch', 'Go to market', \App\Support\PageContent::get('book', 'consult_022')],
             ],
         ],
     ];
@@ -53,7 +53,7 @@
     $sent = session('enquiry_sent');
     $old = fn ($k, $d = null) => old('topic') === $t['topic'] ? old($k, $d) : $d;
 @endphp
-<x-layouts.app :title="$t['tab']" :description="strip_tags($t['lead'])" :confirm="false">
+<x-layouts.app :admin-preview="$adminPreview ?? false" :title="$t['tab']" :description="strip_tags($t['lead'])" :confirm="false">
     <section class="bg-white">
         <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-80px)]">
 
@@ -98,7 +98,7 @@
                         <span class="book-tabs-pill" aria-hidden="true"></span>
                     </nav>
 
-                    <h1 class="mt-10 text-[clamp(2.1rem,3.6vw,3.25rem)] font-normal leading-[1.05] tracking-[-0.035em] text-[#111111]">{!! $t['title'] !!}</h1>
+                    <h1 class="mt-10 text-[clamp(2.1rem,3.6vw,3.25rem)] font-normal leading-[1.05] tracking-[-0.035em] text-[#111111]">{!! \App\Support\PageContent::safeTitle($t['title']) !!}</h1>
                     <p class="mt-4 text-[14px] leading-[1.6] text-[#6E6E6E] max-w-[520px]">{{ $t['lead'] }}</p>
 
                     @if ($sent)
@@ -226,7 +226,7 @@
                             </fieldset>
 
                             <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
-                                <p class="text-[12px] text-[#8A8A8A] flex items-center gap-2"><i class="ph-duotone ph-shield-check text-[16px]"></i>No obligation. We reply within one working day.</p>
+                                <p class="text-[12px] text-[#8A8A8A] flex items-center gap-2"><i class="ph-duotone ph-shield-check text-[16px]"></i>{{ \App\Support\PageContent::get('book', 'copy_001') }}</p>
                                 <button type="submit" class="zr-btn-hero">{{ $t['submit'] }}<i class="ph-duotone ph-arrow-right text-[14px] ml-2"></i></button>
                             </div>
                         </form>

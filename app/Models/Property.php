@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPublication;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Property extends Model
 {
+    use HasPublication;
+
     protected $guarded = ['id'];
 
     protected $casts = [
@@ -16,6 +19,7 @@ class Property extends Model
     ];
 
     public const CATEGORIES = ['residential' => 'Residential', 'commercial' => 'Commercial', 'land' => 'Land'];
+
     public const LISTING_TYPES = ['sale' => 'For sale', 'let' => 'To let', 'investment' => 'Investment'];
 
     public function scopeOrdered(Builder $q): Builder

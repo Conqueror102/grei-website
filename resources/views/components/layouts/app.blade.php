@@ -1,4 +1,12 @@
-@props(['title' => null, 'description' => null, 'confirm' => true])
+@props(['title' => null, 'description' => null, 'confirm' => true, 'contentRecord' => null, 'adminPreview' => false])
+@php
+    $contentRecord = $contentRecord ?? $property ?? $project ?? $stay ?? null;
+    $pageSlug = match(request()->route()?->getName()) { 'home' => 'home', 'about' => 'about', 'contact' => 'contact', 'book' => 'book', 'real-estate.index' => 'real-estate', 'interiors.index' => 'interiors', 'stays.index' => 'stays', default => null };
+    $pageRecord = $pageSlug ? \App\Models\SitePage::published()->where('slug', $pageSlug)->first() : null;
+    $seoRecord = $contentRecord ?? $pageRecord;
+    $title = $seoRecord?->seo_title ?: $title;
+    $description = $seoRecord?->seo_description ?: $description;
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,6 +16,8 @@
     <meta name="description" content="{{ $description ?? 'Discover real estate, transform interiors and experience premium stays with GREI Group. '.config('grei.purpose') }}" />
     <meta property="og:title" content="{{ $title ?? 'GREI Group' }}" />
     <meta property="og:description" content="{{ $description ?? config('grei.purpose') }}" />
+    @if ($seoRecord?->share_image)<meta property="og:image" content="{{ \App\Support\Img::url($seoRecord->share_image) }}">@endif
+    @if ($adminPreview ?? false)<meta name="robots" content="noindex, nofollow">@endif
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -21,6 +31,7 @@
 <body class="bg-white text-[#111111] antialiased selection:bg-[#111111] selection:text-white">
     <div class="min-h-screen bg-white text-[#111111] flex flex-col">
         <x-navbar />
+        @if ($adminPreview ?? false)<div class="bg-amber-100 text-amber-950 p-4 text-center">Draft preview — publish from the admin to update the website.</div>@endif
         <main class="flex-1">
             {{ $slot }}
         </main>

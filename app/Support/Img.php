@@ -2,6 +2,9 @@
 
 namespace App\Support;
 
+use App\Models\MediaAsset;
+use Illuminate\Support\Facades\URL;
+
 class Img
 {
     /**
@@ -24,6 +27,13 @@ class Img
         if (! $src) {
             return null;
         }
+        if (preg_match('/^media:([a-f0-9-]{36})$/D', $src, $match)) {
+            if (request()->is('admin/*') && auth()->user()?->hasAdminPermission('media.manage')) {
+                return URL::temporarySignedRoute('filament.admin.media.preview', now()->addMinutes(5), ['uuid' => $match[1]]);
+            }
+
+            return route('media.show', ['uuid' => $match[1]]);
+        }
         if (str_starts_with($src, 'photo-')) {
             return 'https://images.unsplash.com/'.$src.'?'.http_build_query(['auto' => 'format', 'fit' => 'crop', 'w' => $width, 'q' => 80]);
         }
@@ -32,6 +42,15 @@ class Img
         }
 
         return asset(ltrim($src, '/'));
+    }
+
+    public static function alt(?string $source, string $fallback): string
+    {
+        if (preg_match('/^media:([a-f0-9-]{36})$/D', $source ?? '', $match)) {
+            return MediaAsset::where('uuid', $match[1])->value('alt') ?: $fallback;
+        }
+
+        return $fallback;
     }
 
     public static function isRemote(?string $src): bool

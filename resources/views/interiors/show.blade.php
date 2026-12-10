@@ -1,5 +1,5 @@
 @php($pr = $project)
-<x-layouts.app :title="$pr->title" :description="$pr->summary">
+<x-layouts.app :content-record="$pr" :admin-preview="$adminPreview ?? false" :title="$pr->title" :description="$pr->summary">
     <section class="bg-white">
         <div class="max-w-[1320px] mx-auto px-6 md:px-12 pt-8 md:pt-12 pb-16">
             <x-back-link :href="route('interiors.index').'#portfolio'">All projects</x-back-link>

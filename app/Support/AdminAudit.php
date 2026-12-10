@@ -14,7 +14,7 @@ class AdminAudit
         AdminAuditEvent::create([
             'event' => $event, 'actor_id' => $actor?->id, 'target_id' => $target?->id,
             'ip_address' => app()->runningInConsole() ? null : request()->ip(),
-            'details' => Arr::only($details, ['role_before', 'role_after', 'active_before', 'active_after', 'email_hash', 'invitation_id']),
+            'details' => Arr::only($details, ['role_before', 'role_after', 'active_before', 'active_after', 'email_hash', 'invitation_id', 'content_type', 'content_id', 'media_id', 'enquiry_id']),
         ]);
     }
 }

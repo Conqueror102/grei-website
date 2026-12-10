@@ -4,7 +4,7 @@
     <div class="max-w-[1320px] mx-auto px-6 md:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div class="lg:col-span-4 bg-white border border-[#EAEAEA] p-8 sm:p-10 md:p-12 flex flex-col justify-center {{ $reverse ? 'lg:order-2' : '' }}">
-                <h2 class="text-[28px] md:text-[32px] font-normal leading-[1.15] tracking-[-0.025em] text-[#111111]">{!! $title !!}</h2>
+                <h2 class="text-[28px] md:text-[32px] font-normal leading-[1.15] tracking-[-0.025em] text-[#111111]">{!! \App\Support\PageContent::safeTitle($title) !!}</h2>
                 <div class="mt-4 text-[13px] leading-[1.62] text-[#737373] max-w-[280px]">{{ $slot }}</div>
                 @if ($button)
                     <div class="mt-8">

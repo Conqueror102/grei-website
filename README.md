@@ -4,7 +4,7 @@ Laravel 13 site for GREI Group (Global Real Estate & Interior Design): Home, Rea
 
 ## Run it locally
 
-Needs PHP 8.3+, Composer and Node 20+.
+Needs PHP 8.4+, Composer and Node 22+.
 
 ```bash
 composer install
@@ -42,7 +42,7 @@ Guests select a residence and dates, see an indicative estimate, and send a pref
 
 ## Not built yet
 
-- An admin area to manage listings and read enquiries (Filament is a good fit).
+- Listing, media and enquiry management screens beyond the admin access foundation.
 - Real content, photography and contact details.
 
 ## December meeting revisions
@@ -54,3 +54,13 @@ Stays use direct WhatsApp enquiries after validating dates, minimum nights and g
 Set `GREI_EMAIL`, `GREI_PHONE`, `GREI_WHATSAPP_NUMBER`, `GREI_GROUP_SOCIAL_URL` and `GREI_DESIGN_SOCIAL_URL` to confirmed business details. Empty or placeholder numbers do not become live links; missing social URLs are omitted. After changing these on a cached deployment, run `php artisan config:cache`.
 
 Run `php artisan migrate` when deploying these revisions. The new data migration removes the withdrawn airport-transfer amenities and the old sample airport meet-and-greet sentence without reseeding or replacing other listing content. Run `php artisan test` and `npm run build` before publishing.
+
+## Admin foundation
+
+The admin panel is at `/admin`. Set `GREI_ADMIN_ENABLED=true` to enable it locally or on a configured staging environment. Production remains disabled by default. `APP_URL` must contain the canonical origin; admin requests reject other hosts, and production admin requests require HTTPS. Publish Filament assets with `php artisan filament:upgrade` after Composer installs (also configured in the Composer hook).
+
+After configuring working email delivery, run `php artisan grei:invite-owner owner@your-company.com` to send the first owner an invitation. No default password or administrator is seeded. The link expires after 48 hours and is stored only as a hash. Once accepted, the owner signs in and enrols in mandatory authenticator-app MFA. Recovery codes are single-use. The initial owner command refuses a second active owner or pending owner invitation; subsequent invitations are managed from Staff.
+
+Owners can invite staff, change roles, suspend accounts, revoke sessions and read the audit log. Staff access changes require password confirmation. Editors and enquiry staff cannot access owner-only screens. Sessions expire after 30 minutes idle or 8 hours overall; access changes and password resets invalidate existing sessions. The final active owner cannot be suspended or demoted.
+
+This milestone includes authentication and staff administration. Listing management, uploads, editable site settings and enquiry assignment are subsequent milestones. Before production activation, verify real email delivery, MFA and recovery, persistent atomic cache locks, backup restoration and the permission tests on a separate staging environment. Keep the database, environment and backups outside the public document root.

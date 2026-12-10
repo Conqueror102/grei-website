@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\AdminRole;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,16 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    public function admin(AdminRole $role = AdminRole::Editor): static
+    {
+        return $this->state(fn (): array => ['admin_role' => $role->value, 'is_active' => true]);
+    }
+
+    public function withMfa(): static
+    {
+        return $this->state(fn (): array => ['app_authentication_secret' => 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP']);
     }
 
     /**

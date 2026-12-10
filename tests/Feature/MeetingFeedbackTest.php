@@ -13,7 +13,11 @@ class MeetingFeedbackTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
 
     public function test_stay_handoff_opens_whatsapp_without_creating_a_reservation(): void
     {

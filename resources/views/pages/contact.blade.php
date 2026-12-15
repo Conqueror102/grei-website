@@ -19,7 +19,7 @@
                     <div class="mt-8"><x-contact-links :show-address="true" /></div>
                     <div class="mt-auto pt-8 flex flex-wrap gap-3">
                         <button type="button" data-open-modal="modal-call" class="zr-btn-dark">Book a call</button>
-                        <button type="button" data-open-modal="modal-list" class="zr-btn-outline">List a property</button>
+                        <a href="{{ route('sell-rent') }}" class="zr-btn-outline">Sell &amp; Rent</a>
                     </div>
                 </div>
             </div>

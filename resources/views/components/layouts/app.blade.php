@@ -1,7 +1,7 @@
 @props(['title' => null, 'description' => null, 'confirm' => true, 'contentRecord' => null, 'adminPreview' => false])
 @php
     $contentRecord = $contentRecord ?? $property ?? $project ?? $stay ?? null;
-    $pageSlug = match(request()->route()?->getName()) { 'home' => 'home', 'about' => 'about', 'contact' => 'contact', 'book' => 'book', 'real-estate.index' => 'real-estate', 'interiors.index' => 'interiors', 'stays.index' => 'stays', default => null };
+    $pageSlug = match(request()->route()?->getName()) { 'home' => 'home', 'about' => 'about', 'contact' => 'contact', 'book' => 'book', 'sell-rent' => 'book', 'real-estate.index' => 'real-estate', 'interiors.index' => 'interiors', 'stays.index' => 'stays', default => null };
     $pageRecord = $pageSlug ? \App\Models\SitePage::published()->where('slug', $pageSlug)->first() : null;
     $seoRecord = $contentRecord ?? $pageRecord;
     $title = $seoRecord?->seo_title ?: $title;
@@ -45,19 +45,16 @@
     <x-modal id="modal-consult" title="Free introductory phone consultation" max="max-w-lg">
         <x-consult-form intro="A free 20-30 minute phone conversation about your brief and next steps. Physical design consultations are billed separately." topic="Free introductory phone consultation" booking-type="consult" />
     </x-modal>
-    <x-modal id="modal-list" title="List a Property with GREI" max="max-w-lg">
-        <x-consult-form intro="Selling, letting, or placing your home into GREI Stays? Tell us about it and an advisor will arrange a valuation." topic="List a property" type="general" :listing="true" submit="Submit Property" />
-    </x-modal>
 
     @if ($confirm && session('enquiry_sent'))
-        <x-modal id="modal-confirmed" title="Request Confirmed" max="max-w-lg" :autoshow="true">
+        <x-modal id="modal-confirmed" title="Enquiry received" max="max-w-lg" :autoshow="true">
             <div class="py-6 text-center space-y-4">
                 <div class="w-10 h-10 bg-[#111111] text-white mx-auto flex items-center justify-center rounded-[2px]">
                     <i class="ph-duotone ph-check text-[20px]"></i>
                 </div>
-                <h4 class="text-[18px] font-medium text-[#111111]">Request Confirmed</h4>
+                <h4 class="text-[18px] font-medium text-[#111111]">Enquiry received</h4>
                 <p class="text-[13px] leading-[1.6] text-[#6E6E6E] max-w-sm mx-auto">
-                    Thank you. A GREI advisor will reach out within one working day.
+                    Thank you. A GREI advisor will reach out within 24–48 business hours.
                 </p>
                 <button type="button" data-close-modal class="mt-2 inline-flex items-center justify-center bg-[#111111] hover:bg-[#262626] text-white text-[12px] font-medium px-6 py-2.5 rounded-[2px] cursor-pointer">Done</button>
             </div>

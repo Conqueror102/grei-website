@@ -11,7 +11,7 @@ class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
-        $urls = array_map(fn (string $route): string => route($route), ['home', 'about', 'contact', 'book', 'real-estate.index', 'interiors.index', 'stays.index']);
+        $urls = array_map(fn (string $route): string => route($route), ['home', 'about', 'contact', 'book', 'real-estate.index', 'interiors.index', 'stays.index', 'sell-rent', 'stays.list-property']);
         foreach ([Property::class => 'real-estate.show', Project::class => 'interiors.show', Stay::class => 'stays.show'] as $class => $route) {
             foreach ($class::published()->select(['id', 'slug'])->cursor() as $record) {
                 $urls[] = route($route, $record);

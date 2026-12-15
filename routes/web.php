@@ -21,6 +21,7 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/book', [PageController::class, 'book'])->name('book');
+Route::get('/sell-rent', [PageController::class, 'sellRent'])->name('sell-rent');
 
 Route::get('/real-estate', [PropertyController::class, 'index'])->name('real-estate.index');
 Route::get('/real-estate/{property:slug}', [PropertyController::class, 'show'])->name('real-estate.show')->missing(function (Request $request) {
@@ -41,6 +42,7 @@ Route::get('/interiors/projects/{project:slug}', [InteriorController::class, 'sh
 });
 
 Route::get('/stays', [StayController::class, 'index'])->name('stays.index');
+Route::get('/stays/list-your-property', [PageController::class, 'staysOwner'])->name('stays.list-property');
 Route::get('/stays/{stay:slug}', [StayController::class, 'show'])->name('stays.show')->missing(function (Request $request) {
     $redirect = SlugRedirect::where('content_type', 'stay')->where('slug', $request->route('stay'))->first();
     $record = $redirect ? Stay::published()->find($redirect->content_id) : null;

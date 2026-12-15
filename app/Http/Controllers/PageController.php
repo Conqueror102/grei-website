@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Project;
 use App\Models\Property;
 use App\Models\Stay;
+use Illuminate\View\View;
 
 class PageController extends Controller
 {
@@ -32,6 +33,20 @@ class PageController extends Controller
     {
         $for = in_array(request('for'), ['call', 'consult', 'list'], true) ? request('for') : 'call';
 
+        if ($for === 'list') {
+            return redirect()->route('sell-rent', status: 301);
+        }
+
         return view('pages.book', ['for' => $for]);
+    }
+
+    public function sellRent(): View
+    {
+        return view('pages.book', ['for' => 'list']);
+    }
+
+    public function staysOwner(): View
+    {
+        return view('stays.list-property');
     }
 }

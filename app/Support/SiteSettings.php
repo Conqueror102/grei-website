@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 class SiteSettings
 {
-    public const KEYS = ['contact.email', 'contact.phone', 'contact.whatsapp', 'contact.address', 'contact.hours', 'enquiries_to', 'socials.group', 'socials.design', 'socials.instagram', 'socials.linkedin', 'currency.code', 'currency.symbol'];
+    public const KEYS = ['contact.email', 'contact.phone', 'contact.whatsapp', 'contact.address', 'contact.hours', 'enquiries_to', 'socials.group', 'socials.design', 'socials.instagram', 'socials.linkedin', 'socials.tiktok', 'currency.code', 'currency.symbol'];
 
     public function data(): array
     {
@@ -51,7 +51,7 @@ class SiteSettings
                 }$data[$key] = '+'.preg_replace('/\D/', '', $data[$key]);
             }
         }
-        foreach (['socials.group', 'socials.design', 'socials.instagram', 'socials.linkedin'] as $key) {
+        foreach (['socials.group', 'socials.design', 'socials.instagram', 'socials.linkedin', 'socials.tiktok'] as $key) {
             if (! empty($data[$key]) && (! filter_var($data[$key], FILTER_VALIDATE_URL) || parse_url($data[$key], PHP_URL_SCHEME) !== 'https' || parse_url($data[$key], PHP_URL_USER) || parse_url($data[$key], PHP_URL_PASS))) {
                 throw ValidationException::withMessages(['settings' => 'Social links must be full HTTPS addresses without credentials.']);
             }

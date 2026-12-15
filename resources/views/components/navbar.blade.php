@@ -18,7 +18,7 @@
         {{-- Zone 2: primary navigation --}}
         <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#1F1F1F]">
             <div class="relative" data-dropdown>
-                <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 {{ $link }} {{ $active('real-estate.*') }}">
+                <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 {{ $link }} {{ $active('real-estate.*') }} {{ $active('sell-rent') }}">
                     <span>Real Estate</span>
                     <i class="ph-duotone ph-caret-down text-[14px]"></i>
                 </button>
@@ -29,6 +29,7 @@
                     <a href="{{ route('real-estate.index', ['category' => 'land']) }}" class="{{ $item }}">Land</a>
                     <div class="my-1 border-t border-[#F0F0F0]"></div>
                     <a href="{{ route('real-estate.index', ['type' => 'investment']) }}" class="{{ $item }} !text-[#111111] font-medium">Investment Opportunities</a>
+                    <a href="{{ route('sell-rent') }}" class="{{ $item }} {{ $active('sell-rent') }}">Sell &amp; Rent</a>
                 </div>
             </div>
 
@@ -44,10 +45,15 @@
                 </div>
             </div>
 
-            <a href="{{ route('stays.index') }}" class="inline-flex items-center gap-1.5 {{ $link }} {{ $active('stays.*') }}">
-                <span>Stays</span>
-                <span class="bg-[#111111] text-white text-[10px] font-medium px-1.5 py-[2px] rounded-[2px] leading-none no-underline">New</span>
-            </a>
+            <div class="relative" data-dropdown>
+                <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1.5 {{ $link }} {{ $active('stays.*') }}">
+                    <span>Stays</span><span class="bg-[#111111] text-white text-[10px] font-medium px-1.5 py-[2px] rounded-[2px] leading-none">New</span><i class="ph-duotone ph-caret-down text-[14px]"></i>
+                </button>
+                <div data-dropdown-menu hidden class="absolute left-0 top-full mt-3 w-52 gr-glass-menu shadow-[0_12px_32px_rgba(0,0,0,0.08)] py-1.5 z-50">
+                    <a href="{{ route('stays.index') }}" class="{{ $item }}">Explore Stays</a>
+                    <a href="{{ route('stays.list-property') }}" class="{{ $item }}">List your property</a>
+                </div>
+            </div>
             <a href="{{ route('about') }}" class="{{ $link }} {{ $active('about') }}">Company</a>
             <a href="{{ route('contact') }}" class="{{ $link }} {{ $active('contact') }}">Contact</a>
         </nav>
@@ -63,10 +69,15 @@
     {{-- Mobile drawer --}}
     <div data-mobile-menu hidden class="md:hidden border-t border-white/60 bg-white/55 px-6 py-4 space-y-3">
         <a href="{{ route('real-estate.index') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Real Estate</a>
+        <a href="{{ route('sell-rent') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Sell &amp; Rent</a>
         <a href="{{ route('interiors.index') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Interiors</a>
         <a href="{{ route('stays.index') }}" class="flex items-center gap-2 w-full text-left py-2 text-[14px] font-medium text-[#111111]">
             <span>Stays</span><span class="bg-[#111111] text-white text-[10px] font-medium px-1.5 py-[2px] rounded-[2px]">New</span>
         </a>
+        <div class="pl-4 space-y-2">
+            <a href="{{ route('stays.index') }}" class="block py-1 text-[13px] text-[#525252]">Explore Stays</a>
+            <a href="{{ route('stays.list-property') }}" class="block py-1 text-[13px] text-[#525252]">List your property</a>
+        </div>
         <a href="{{ route('about') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Company</a>
         <a href="{{ route('contact') }}" class="block w-full text-left py-2 text-[14px] font-medium text-[#111111]">Contact</a>
     </div>

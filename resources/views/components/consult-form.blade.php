@@ -1,4 +1,8 @@
 @props(['bookingType' => null, 'intro' => null, 'topic' => null, 'type' => 'general', 'subjectId' => null, 'listing' => false, 'date' => true, 'submit' => 'Confirm Request', 'cancel' => true, 'message' => null, 'messageLabel' => 'Preferences'])
+@if ($listing)
+    <p class="text-sm text-[#6E6E6E]">Whether you’re looking to sell or lease your property, our team is here to guide you through the process.</p>
+    <a href="{{ route('sell-rent') }}" class="zr-btn-dark mt-5">Continue to Sell &amp; Rent</a>
+@else
 {{-- Zenith ConsultationModal form, posting to Laravel --}}
 <form method="POST" action="{{ route('enquiries.store') }}" class="space-y-4">
     @csrf
@@ -46,7 +50,7 @@
             <div>
                 <label class="zr-label">Property Type</label>
                 <select name="property_type" class="zr-input">
-                    <option>Residential</option><option>Commercial</option><option>Land</option><option>Short-stay apartment</option>
+                    <option>Residential</option><option>Commercial</option><option>Land</option>
                 </select>
             </div>
         @elseif ($type === 'interior')
@@ -64,7 +68,7 @@
 
     <div>
         <label class="zr-label">{{ $listing ? 'About the Property' : $messageLabel }}</label>
-        <textarea name="message" rows="3" required class="zr-input resize-none" placeholder="{{ $listing ? 'Location, size, and whether you want to sell, let or place it in GREI Stays...' : 'Location, budget, timing, or what you have in mind...' }}">{{ $message }}</textarea>
+        <textarea name="message" rows="3" required class="zr-input resize-none" placeholder="{{ $listing ? 'Location, size, and whether you want to sell or rent your property...' : 'Location, budget, timing, or what you have in mind...' }}">{{ $message }}</textarea>
     </div>
 
     <div class="pt-2 flex justify-end gap-3">
@@ -74,3 +78,5 @@
         <button type="submit" class="zr-btn-dark">{{ $submit }}</button>
     </div>
 </form>
+
+@endif

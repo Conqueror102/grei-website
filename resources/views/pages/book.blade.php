@@ -33,24 +33,24 @@
             ],
         ],
         'list' => [
-            'tab' => 'List a property',
+            'tab' => 'Sell & Rent',
             'icon' => 'house-line',
             'eyebrow' => \App\Support\PageContent::get('book', 'consult_007'),
             'title' => \App\Support\PageContent::get('book', 'consult_008'),
             'lead' => \App\Support\PageContent::get('book', 'consult_009'),
             'topic' => 'List a property',
-            'submit' => 'Book a valuation',
+            'submit' => 'Submit Property Enquiry',
             'image' => config('grei.images.book_list'),
             'alt' => \App\Support\PageContent::get('book', 'consult_019'),
             'steps' => [
-                ['map-pin-line', 'Tell us about it', \App\Support\PageContent::get('book', 'consult_020')],
-                ['clipboard-text', 'Valuation visit', \App\Support\PageContent::get('book', 'consult_021')],
-                ['rocket-launch', 'Go to market', \App\Support\PageContent::get('book', 'consult_022')],
+                ['map-pin-line', \App\Support\PageContent::get('book', 'listing_step_1'), \App\Support\PageContent::get('book', 'consult_020')],
+                ['clipboard-text', \App\Support\PageContent::get('book', 'listing_step_2'), \App\Support\PageContent::get('book', 'consult_021')],
+                ['rocket-launch', \App\Support\PageContent::get('book', 'listing_step_3'), \App\Support\PageContent::get('book', 'consult_022')],
             ],
         ],
     ];
     $t = $types[$for];
-    $sent = session('enquiry_sent');
+    $sent = session('enquiry_sent') && session('enquiry_flow') === $for;
     $old = fn ($k, $d = null) => old('topic') === $t['topic'] ? old($k, $d) : $d;
 @endphp
 <x-layouts.app :admin-preview="$adminPreview ?? false" :title="$t['tab']" :description="strip_tags($t['lead'])" :confirm="false">
@@ -89,14 +89,16 @@
             {{-- Booking form --}}
             <div class="lg:col-span-7 bg-white">
                 <div class="max-w-[680px] mx-auto px-6 md:px-12 py-10 md:py-14">
-                    <nav aria-label="Booking type" class="book-tabs" style="--n: 3; --k: {{ array_search($for, array_keys($types)) }}">
-                        @foreach ($types as $key => $type)
+                    @if ($for !== 'list')
+                    <nav aria-label="Booking type" class="book-tabs" style="--n: 2; --k: {{ array_search($for, array_keys($types)) }}">
+                        @foreach (array_slice($types, 0, 2, true) as $key => $type)
                             <a href="{{ route('book', ['for' => $key]) }}" aria-current="{{ $key === $for ? 'page' : 'false' }}">
                                 <i class="ph-duotone ph-{{ $type['icon'] }}"></i><span>{{ $type['tab'] }}</span>
                             </a>
                         @endforeach
                         <span class="book-tabs-pill" aria-hidden="true"></span>
                     </nav>
+                    @endif
 
                     <h1 class="mt-10 text-[clamp(2.1rem,3.6vw,3.25rem)] font-normal leading-[1.05] tracking-[-0.035em] text-[#111111]">{!! \App\Support\PageContent::safeTitle($t['title']) !!}</h1>
                     <p class="mt-4 text-[14px] leading-[1.6] text-[#6E6E6E] max-w-[520px]">{{ $t['lead'] }}</p>
@@ -107,7 +109,7 @@
                                 <i class="ph-duotone ph-check text-[22px]"></i>
                             </div>
                             <h2 class="mt-6 text-[24px] font-normal tracking-[-0.02em]">Request received</h2>
-                            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#6E6E6E] max-w-[440px]">Thank you. A GREI advisor will confirm by email within one working day. @if (\App\Support\ContactLinks::phone()) For urgent enquiries, <a href="{{ \App\Support\ContactLinks::phone() }}" class="underline">call GREI</a>. @endif</p>
+                            <p class="mt-2 text-[13.5px] leading-[1.6] text-[#6E6E6E] max-w-[440px]">Thank you. Your enquiry has been received. Our team will review your submission and respond within 24–48 business hours. @if (\App\Support\ContactLinks::phone()) For urgent enquiries, <a href="{{ \App\Support\ContactLinks::phone() }}" class="underline">call GREI</a>. @endif</p>
                             <div class="mt-8 flex flex-wrap gap-3">
                                 <a href="{{ route('home') }}" class="zr-btn-dark">Back to home</a>
                                 <a href="{{ route('real-estate.index') }}" class="zr-btn-outline">Browse properties</a>
@@ -125,60 +127,32 @@
                                 <div class="text-[12.5px] text-red-700 bg-red-50 border border-red-200 px-4 py-3">{{ $errors->first() }}</div>
                             @endif
 
-                            {{-- 1. When --}}
-                            <fieldset class="book-group">
-                                <legend class="book-legend"><span>01</span>{{ $for === 'list' ? 'When can we visit?' : 'When suits you?' }}</legend>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <label><span class="zr-label">Preferred date</span>
-                                        <input type="date" name="preferred_date" class="zr-input" min="{{ now()->toDateString() }}" value="{{ $old('preferred_date', now()->addDays(2)->toDateString()) }}">
-                                    </label>
-                                    <div>
-                                        <span class="zr-label">Meeting format</span>
-                                        <div class="grid {{ $for === 'list' ? 'grid-cols-2' : 'grid-cols-1' }} gap-2">
-                                            @foreach (($for === 'list' ? ['In person' => 'buildings', 'Phone' => 'phone'] : ['Phone' => 'phone']) as $label => $icon)
-                                                <label class="zr-choice zr-choice-stack">
-                                                    <input type="radio" name="format" value="{{ $label }}" @checked($old('format', $loop->first ? $label : null) === $label)>
-                                                    <span><i class="ph-duotone ph-{{ $icon }}"></i>{{ $label }}</span>
-                                                </label>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-4">
-                                    <span class="zr-label">Time of day</span>
-                                    <div class="flex flex-wrap gap-2">
-                                        @foreach (['Morning · 9–12', 'Midday · 12–3', 'Afternoon · 3–6', 'Any time'] as $slot)
-                                            <label class="zr-choice">
-                                                <input type="radio" name="timeline" value="{{ $slot }}" @checked($old('timeline', 'Any time') === $slot)>
-                                                <span>{{ $slot }}</span>
-                                            </label>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </fieldset>
+                            @if ($for !== 'list')
+                                @include('pages.partials.booking-schedule', ['scheduleNumber' => '01'])
+                            @endif
 
                             {{-- 2. What --}}
                             <fieldset class="book-group">
-                                <legend class="book-legend"><span>02</span>{{ $for === 'list' ? 'About the property' : 'What is it about?' }}</legend>
+                                <legend class="book-legend"><span>{{ $for === 'list' ? '01' : '02' }}</span>{{ $for === 'list' ? 'About the property' : 'What is it about?' }}</legend>
                                 @if ($for === 'list')
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <label><span class="zr-label">Property type</span>
-                                            <select name="property_type" class="zr-input">
-                                                @foreach (['Residential', 'Commercial', 'Land', 'Short-stay apartment'] as $pt)
+                                            <select name="property_type" required class="zr-input">
+                                                @foreach (['Residential', 'Commercial', 'Land'] as $pt)
                                                     <option @selected($old('property_type') === $pt)>{{ $pt }}</option>
                                                 @endforeach
                                             </select>
                                         </label>
                                         <label><span class="zr-label">Location</span>
-                                            <input name="location" class="zr-input" value="{{ $old('location') }}" placeholder="Area and city">
+                                            <input name="location" required maxlength="120" class="zr-input" value="{{ $old('location') }}" placeholder="Area and city">
                                         </label>
                                     </div>
                                     <div class="mt-4">
                                         <span class="zr-label">I would like to</span>
                                         <div class="flex flex-wrap gap-2">
-                                            @foreach (['Sell', 'Let', 'Host as a GREI Stay', 'Not sure yet'] as $goal)
+                                            @foreach (['Sell', 'Rent'] as $goal)
                                                 <label class="zr-choice">
-                                                    <input type="checkbox" name="interests[]" value="{{ $goal }}" @checked(in_array($goal, $old('interests', [])))>
+                                                    <input type="radio" name="interests[]" value="{{ $goal }}" required @checked(in_array($goal, $old('interests', [])))>
                                                     <span>{{ $goal }}</span>
                                                 </label>
                                             @endforeach
@@ -211,7 +185,7 @@
 
                             {{-- 3. Who --}}
                             <fieldset class="book-group">
-                                <legend class="book-legend"><span>03</span>Your details</legend>
+                                <legend class="book-legend"><span>{{ $for === 'list' ? '02' : '03' }}</span>Your details</legend>
                                 <label class="block"><span class="zr-label">Full name</span>
                                     <input name="name" required class="zr-input" value="{{ $old('name') }}" placeholder="Adaeze Okafor" autocomplete="name">
                                 </label>
@@ -219,11 +193,15 @@
                                     <label><span class="zr-label">Email address</span>
                                         <input type="email" name="email" required class="zr-input" value="{{ $old('email') }}" placeholder="you@company.com" autocomplete="email">
                                     </label>
-                                    <label><span class="zr-label">Phone @if ($for === 'list')<span class="text-[#A3A3A3] font-normal">(optional)</span>@endif</span>
-                                        <input type="tel" name="phone" @required($for !== 'list') class="zr-input" value="{{ $old('phone') }}" placeholder="+234 800 000 0000" autocomplete="tel">
+                                    <label><span class="zr-label">Phone</span>
+                                        <input type="tel" name="phone" required class="zr-input" value="{{ $old('phone') }}" placeholder="+234 800 000 0000" autocomplete="tel">
                                     </label>
                                 </div>
                             </fieldset>
+
+                            @if ($for === 'list')
+                                @include('pages.partials.booking-schedule', ['scheduleNumber' => '03'])
+                            @endif
 
                             <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between">
                                 <p class="text-[12px] text-[#8A8A8A] flex items-center gap-2"><i class="ph-duotone ph-shield-check text-[16px]"></i>{{ \App\Support\PageContent::get('book', 'copy_001') }}</p>

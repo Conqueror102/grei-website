@@ -30,10 +30,11 @@ return [
     ],
 
     'socials' => [
-        'group' => env('GREI_GROUP_SOCIAL_URL', ''),
-        'design' => env('GREI_DESIGN_SOCIAL_URL', ''),
+        'group' => env('GREI_GROUP_SOCIAL_URL') ?: 'https://www.instagram.com/grei_group/',
+        'design' => env('GREI_DESIGN_SOCIAL_URL') ?: 'https://www.instagram.com/grei_design/',
         'instagram' => env('GREI_INSTAGRAM', ''),
         'linkedin' => env('GREI_LINKEDIN', ''),
+        'tiktok' => env('GREI_TIKTOK', ''),
     ],
 
     // Where enquiries are sent. Mail uses the app's MAIL_* settings (log driver by default).

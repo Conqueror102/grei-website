@@ -29,7 +29,7 @@ class ContactLinks
     public static function socialLinks(): array
     {
         $links = [];
-        foreach (['group' => ['GREI Group', 'link-simple'], 'design' => ['GREI Designs', 'link-simple'], 'instagram' => ['GREI on Instagram', 'instagram-logo'], 'linkedin' => ['GREI on LinkedIn', 'linkedin-logo']] as $key => [$label, $icon]) {
+        foreach (['group' => ['GREI Group', 'link-simple'], 'design' => ['GREI Designs', 'link-simple'], 'instagram' => ['GREI on Instagram', 'instagram-logo'], 'linkedin' => ['GREI on LinkedIn', 'linkedin-logo'], 'tiktok' => ['GREI on TikTok', 'tiktok-logo']] as $key => [$label, $icon]) {
             $url = config('grei.socials.'.$key);
             if (is_string($url) && filter_var($url, FILTER_VALIDATE_URL) && in_array(parse_url($url, PHP_URL_SCHEME), ['https', 'http'], true)) {
                 $links[] = compact('url', 'label', 'icon');

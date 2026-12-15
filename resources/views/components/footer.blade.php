@@ -7,12 +7,13 @@
             ['Commercial', route('real-estate.index', ['category' => 'commercial'])],
             ['Investment', route('real-estate.index', ['type' => 'investment'])],
             ['All Properties', route('real-estate.index')],
+            ['Sell & Rent', route('sell-rent')],
         ],
         'Interiors & Stays' => [
             ['Interior Services', route('interiors.index')],
             ['Portfolio', route('interiors.index').'#portfolio'],
             ['Short Stays', route('stays.index'), 'New'],
-            ['List a Property', '#', null, 'modal-list'],
+            ['List your property', route('stays.list-property')],
         ],
         'Company' => [
             ['About GREI', route('about')],

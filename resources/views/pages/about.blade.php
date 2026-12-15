@@ -1,5 +1,5 @@
 <x-layouts.app :admin-preview="$adminPreview ?? false" :title="\App\Support\PageContent::get('about', 'copy_001')" :description="\App\Support\PageContent::get('about', 'copy_002')">
-    <x-hero :title="\App\Support\PageContent::get('about', 'copy_003')" cta="Book a call" modal="modal-call" :image="config('grei.images.about_hero')" :framed="true"
+    <x-hero :title="\App\Support\PageContent::get('about', 'copy_003')" :image="config('grei.images.about_hero')" :framed="true"
         alt="Bright design studio with soft seating and timber shelving"
         :eyebrow="\App\Support\PageContent::get('about', 'copy_004')" icon="compass-tool"
         :chips="[['buildings', 'Real estate'], ['armchair', 'Interiors'], ['bed', 'Stays']]"
